@@ -1,0 +1,6077 @@
+{
+  "config": {
+    "write": "repeat",
+    "models": [
+      "qwen3-0.6b",
+      "gemma3-1b",
+      "llama3.2-3b"
+    ],
+    "facts": "data/facts_fs3.jsonl",
+    "keys_dir": "artifacts/keys_fs3",
+    "out": "results/e1/three_models.json",
+    "e2_out": "results/e2/three_models.json",
+    "layer_grid": 14,
+    "n_val": 500,
+    "n_test": 2000,
+    "min_train": 200,
+    "e2_layer_grid": "all",
+    "batch_size": 256,
+    "seed": 0,
+    "gate": {
+      "reference": 0.73,
+      "tolerance": 0.1
+    },
+    "gate_2": 0.95
+  },
+  "recall": {
+    "qwen3-0.6b": 0.2716899112479623,
+    "gemma3-1b": 0.3385980800579605,
+    "llama3.2-3b": 0.5164281833001267
+  },
+  "pairs": [
+    {
+      "donor": "gemma3-1b",
+      "recipient": "qwen3-0.6b",
+      "n_train": 3782,
+      "n_val": 500,
+      "n_test": 1511,
+      "donor_layer": 23,
+      "recipient_layer": 17,
+      "scale": 0.00570988141615264,
+      "transfer": {
+        "first_token": 0.7432164129715421,
+        "greedy": 0.7332892124420913
+      },
+      "self_swap": {
+        "first_token": 0.7478491065519524,
+        "greedy": 0.7365982792852416
+      },
+      "retention": 0.9938053097345133,
+      "retention_greedy": 0.995507637017071,
+      "controls": {
+        "random_rotation": 0.1899404367968233,
+        "shuffled_keys": 0.21178027796161483,
+        "mean_key": 0.22104566512243548
+      },
+      "val_grid": [
+        {
+          "donor_layer": 1,
+          "recipient_layer": 1,
+          "acc": 0.232
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 3,
+          "acc": 0.296
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 5,
+          "acc": 0.306
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 7,
+          "acc": 0.334
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 9,
+          "acc": 0.404
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 11,
+          "acc": 0.43
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 13,
+          "acc": 0.43
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 15,
+          "acc": 0.436
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 17,
+          "acc": 0.422
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 19,
+          "acc": 0.344
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 21,
+          "acc": 0.038
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 23,
+          "acc": 0.022
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 25,
+          "acc": 0.02
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 27,
+          "acc": 0.006
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 1,
+          "acc": 0.262
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 3,
+          "acc": 0.326
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 5,
+          "acc": 0.344
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 7,
+          "acc": 0.368
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 9,
+          "acc": 0.434
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 11,
+          "acc": 0.426
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 13,
+          "acc": 0.44
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 15,
+          "acc": 0.462
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 17,
+          "acc": 0.444
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 19,
+          "acc": 0.364
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 21,
+          "acc": 0.036
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 23,
+          "acc": 0.018
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 25,
+          "acc": 0.016
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 27,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 1,
+          "acc": 0.226
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 3,
+          "acc": 0.344
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 5,
+          "acc": 0.382
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 7,
+          "acc": 0.382
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 9,
+          "acc": 0.42
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 11,
+          "acc": 0.412
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 13,
+          "acc": 0.458
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 15,
+          "acc": 0.482
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 17,
+          "acc": 0.466
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 19,
+          "acc": 0.386
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 21,
+          "acc": 0.04
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 23,
+          "acc": 0.02
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 25,
+          "acc": 0.02
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 27,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 1,
+          "acc": 0.258
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 3,
+          "acc": 0.43
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 5,
+          "acc": 0.558
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 7,
+          "acc": 0.558
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 9,
+          "acc": 0.632
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 11,
+          "acc": 0.588
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 13,
+          "acc": 0.596
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 15,
+          "acc": 0.63
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 17,
+          "acc": 0.606
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 19,
+          "acc": 0.474
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 21,
+          "acc": 0.054
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 23,
+          "acc": 0.02
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 25,
+          "acc": 0.024
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 27,
+          "acc": 0.006
+        },
+        {
+          "donor_layer": 8,
+          "recipient_layer": 1,
+          "acc": 0.19
+        },
+        {
+          "donor_layer": 8,
+          "recipient_layer": 3,
+          "acc": 0.366
+        },
+        {
+          "donor_layer": 8,
+          "recipient_layer": 5,
+          "acc": 0.494
+        },
+        {
+          "donor_layer": 8,
+          "recipient_layer": 7,
+          "acc": 0.488
+        },
+        {
+          "donor_layer": 8,
+          "recipient_layer": 9,
+          "acc": 0.57
+        },
+        {
+          "donor_layer": 8,
+          "recipient_layer": 11,
+          "acc": 0.55
+        },
+        {
+          "donor_layer": 8,
+          "recipient_layer": 13,
+          "acc": 0.566
+        },
+        {
+          "donor_layer": 8,
+          "recipient_layer": 15,
+          "acc": 0.594
+        },
+        {
+          "donor_layer": 8,
+          "recipient_layer": 17,
+          "acc": 0.568
+        },
+        {
+          "donor_layer": 8,
+          "recipient_layer": 19,
+          "acc": 0.442
+        },
+        {
+          "donor_layer": 8,
+          "recipient_layer": 21,
+          "acc": 0.046
+        },
+        {
+          "donor_layer": 8,
+          "recipient_layer": 23,
+          "acc": 0.026
+        },
+        {
+          "donor_layer": 8,
+          "recipient_layer": 25,
+          "acc": 0.022
+        },
+        {
+          "donor_layer": 8,
+          "recipient_layer": 27,
+          "acc": 0.006
+        },
+        {
+          "donor_layer": 10,
+          "recipient_layer": 1,
+          "acc": 0.206
+        },
+        {
+          "donor_layer": 10,
+          "recipient_layer": 3,
+          "acc": 0.41
+        },
+        {
+          "donor_layer": 10,
+          "recipient_layer": 5,
+          "acc": 0.522
+        },
+        {
+          "donor_layer": 10,
+          "recipient_layer": 7,
+          "acc": 0.514
+        },
+        {
+          "donor_layer": 10,
+          "recipient_layer": 9,
+          "acc": 0.602
+        },
+        {
+          "donor_layer": 10,
+          "recipient_layer": 11,
+          "acc": 0.548
+        },
+        {
+          "donor_layer": 10,
+          "recipient_layer": 13,
+          "acc": 0.566
+        },
+        {
+          "donor_layer": 10,
+          "recipient_layer": 15,
+          "acc": 0.598
+        },
+        {
+          "donor_layer": 10,
+          "recipient_layer": 17,
+          "acc": 0.564
+        },
+        {
+          "donor_layer": 10,
+          "recipient_layer": 19,
+          "acc": 0.474
+        },
+        {
+          "donor_layer": 10,
+          "recipient_layer": 21,
+          "acc": 0.058
+        },
+        {
+          "donor_layer": 10,
+          "recipient_layer": 23,
+          "acc": 0.02
+        },
+        {
+          "donor_layer": 10,
+          "recipient_layer": 25,
+          "acc": 0.014
+        },
+        {
+          "donor_layer": 10,
+          "recipient_layer": 27,
+          "acc": 0.006
+        },
+        {
+          "donor_layer": 12,
+          "recipient_layer": 1,
+          "acc": 0.188
+        },
+        {
+          "donor_layer": 12,
+          "recipient_layer": 3,
+          "acc": 0.316
+        },
+        {
+          "donor_layer": 12,
+          "recipient_layer": 5,
+          "acc": 0.456
+        },
+        {
+          "donor_layer": 12,
+          "recipient_layer": 7,
+          "acc": 0.494
+        },
+        {
+          "donor_layer": 12,
+          "recipient_layer": 9,
+          "acc": 0.572
+        },
+        {
+          "donor_layer": 12,
+          "recipient_layer": 11,
+          "acc": 0.546
+        },
+        {
+          "donor_layer": 12,
+          "recipient_layer": 13,
+          "acc": 0.566
+        },
+        {
+          "donor_layer": 12,
+          "recipient_layer": 15,
+          "acc": 0.6
+        },
+        {
+          "donor_layer": 12,
+          "recipient_layer": 17,
+          "acc": 0.566
+        },
+        {
+          "donor_layer": 12,
+          "recipient_layer": 19,
+          "acc": 0.472
+        },
+        {
+          "donor_layer": 12,
+          "recipient_layer": 21,
+          "acc": 0.046
+        },
+        {
+          "donor_layer": 12,
+          "recipient_layer": 23,
+          "acc": 0.02
+        },
+        {
+          "donor_layer": 12,
+          "recipient_layer": 25,
+          "acc": 0.016
+        },
+        {
+          "donor_layer": 12,
+          "recipient_layer": 27,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 14,
+          "recipient_layer": 1,
+          "acc": 0.186
+        },
+        {
+          "donor_layer": 14,
+          "recipient_layer": 3,
+          "acc": 0.232
+        },
+        {
+          "donor_layer": 14,
+          "recipient_layer": 5,
+          "acc": 0.388
+        },
+        {
+          "donor_layer": 14,
+          "recipient_layer": 7,
+          "acc": 0.466
+        },
+        {
+          "donor_layer": 14,
+          "recipient_layer": 9,
+          "acc": 0.506
+        },
+        {
+          "donor_layer": 14,
+          "recipient_layer": 11,
+          "acc": 0.498
+        },
+        {
+          "donor_layer": 14,
+          "recipient_layer": 13,
+          "acc": 0.516
+        },
+        {
+          "donor_layer": 14,
+          "recipient_layer": 15,
+          "acc": 0.536
+        },
+        {
+          "donor_layer": 14,
+          "recipient_layer": 17,
+          "acc": 0.504
+        },
+        {
+          "donor_layer": 14,
+          "recipient_layer": 19,
+          "acc": 0.44
+        },
+        {
+          "donor_layer": 14,
+          "recipient_layer": 21,
+          "acc": 0.046
+        },
+        {
+          "donor_layer": 14,
+          "recipient_layer": 23,
+          "acc": 0.016
+        },
+        {
+          "donor_layer": 14,
+          "recipient_layer": 25,
+          "acc": 0.014
+        },
+        {
+          "donor_layer": 14,
+          "recipient_layer": 27,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 16,
+          "recipient_layer": 1,
+          "acc": 0.262
+        },
+        {
+          "donor_layer": 16,
+          "recipient_layer": 3,
+          "acc": 0.41
+        },
+        {
+          "donor_layer": 16,
+          "recipient_layer": 5,
+          "acc": 0.576
+        },
+        {
+          "donor_layer": 16,
+          "recipient_layer": 7,
+          "acc": 0.65
+        },
+        {
+          "donor_layer": 16,
+          "recipient_layer": 9,
+          "acc": 0.658
+        },
+        {
+          "donor_layer": 16,
+          "recipient_layer": 11,
+          "acc": 0.642
+        },
+        {
+          "donor_layer": 16,
+          "recipient_layer": 13,
+          "acc": 0.65
+        },
+        {
+          "donor_layer": 16,
+          "recipient_layer": 15,
+          "acc": 0.676
+        },
+        {
+          "donor_layer": 16,
+          "recipient_layer": 17,
+          "acc": 0.686
+        },
+        {
+          "donor_layer": 16,
+          "recipient_layer": 19,
+          "acc": 0.584
+        },
+        {
+          "donor_layer": 16,
+          "recipient_layer": 21,
+          "acc": 0.056
+        },
+        {
+          "donor_layer": 16,
+          "recipient_layer": 23,
+          "acc": 0.018
+        },
+        {
+          "donor_layer": 16,
+          "recipient_layer": 25,
+          "acc": 0.016
+        },
+        {
+          "donor_layer": 16,
+          "recipient_layer": 27,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 18,
+          "recipient_layer": 1,
+          "acc": 0.368
+        },
+        {
+          "donor_layer": 18,
+          "recipient_layer": 3,
+          "acc": 0.538
+        },
+        {
+          "donor_layer": 18,
+          "recipient_layer": 5,
+          "acc": 0.65
+        },
+        {
+          "donor_layer": 18,
+          "recipient_layer": 7,
+          "acc": 0.704
+        },
+        {
+          "donor_layer": 18,
+          "recipient_layer": 9,
+          "acc": 0.706
+        },
+        {
+          "donor_layer": 18,
+          "recipient_layer": 11,
+          "acc": 0.702
+        },
+        {
+          "donor_layer": 18,
+          "recipient_layer": 13,
+          "acc": 0.7
+        },
+        {
+          "donor_layer": 18,
+          "recipient_layer": 15,
+          "acc": 0.724
+        },
+        {
+          "donor_layer": 18,
+          "recipient_layer": 17,
+          "acc": 0.728
+        },
+        {
+          "donor_layer": 18,
+          "recipient_layer": 19,
+          "acc": 0.672
+        },
+        {
+          "donor_layer": 18,
+          "recipient_layer": 21,
+          "acc": 0.074
+        },
+        {
+          "donor_layer": 18,
+          "recipient_layer": 23,
+          "acc": 0.018
+        },
+        {
+          "donor_layer": 18,
+          "recipient_layer": 25,
+          "acc": 0.016
+        },
+        {
+          "donor_layer": 18,
+          "recipient_layer": 27,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 1,
+          "acc": 0.344
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 3,
+          "acc": 0.55
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 5,
+          "acc": 0.612
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 7,
+          "acc": 0.686
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 9,
+          "acc": 0.69
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 11,
+          "acc": 0.698
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 13,
+          "acc": 0.702
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 15,
+          "acc": 0.714
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 17,
+          "acc": 0.708
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 19,
+          "acc": 0.636
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 21,
+          "acc": 0.082
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 23,
+          "acc": 0.02
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 25,
+          "acc": 0.016
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 27,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 1,
+          "acc": 0.322
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 3,
+          "acc": 0.54
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 5,
+          "acc": 0.62
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 7,
+          "acc": 0.698
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 9,
+          "acc": 0.7
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 11,
+          "acc": 0.712
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 13,
+          "acc": 0.728
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 15,
+          "acc": 0.724
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 17,
+          "acc": 0.718
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 19,
+          "acc": 0.66
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 21,
+          "acc": 0.072
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 23,
+          "acc": 0.016
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 25,
+          "acc": 0.016
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 27,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 1,
+          "acc": 0.3
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 3,
+          "acc": 0.514
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 5,
+          "acc": 0.608
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 7,
+          "acc": 0.694
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 9,
+          "acc": 0.704
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 11,
+          "acc": 0.704
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 13,
+          "acc": 0.7
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 15,
+          "acc": 0.718
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 17,
+          "acc": 0.73
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 19,
+          "acc": 0.66
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 21,
+          "acc": 0.078
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 23,
+          "acc": 0.016
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 25,
+          "acc": 0.012
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 27,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 1,
+          "acc": 0.334
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 3,
+          "acc": 0.498
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 5,
+          "acc": 0.648
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 7,
+          "acc": 0.704
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 9,
+          "acc": 0.692
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 11,
+          "acc": 0.698
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 13,
+          "acc": 0.706
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 15,
+          "acc": 0.716
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 17,
+          "acc": 0.73
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 19,
+          "acc": 0.638
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 21,
+          "acc": 0.072
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 23,
+          "acc": 0.018
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 25,
+          "acc": 0.012
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 27,
+          "acc": 0.0
+        }
+      ]
+    },
+    {
+      "donor": "llama3.2-3b",
+      "recipient": "qwen3-0.6b",
+      "n_train": 4031,
+      "n_val": 500,
+      "n_test": 1627,
+      "donor_layer": 21,
+      "recipient_layer": 15,
+      "scale": 1.518865510849076,
+      "transfer": {
+        "first_token": 0.7934849416103258,
+        "greedy": 0.7854947756607252
+      },
+      "self_swap": {
+        "first_token": 0.7535341118623233,
+        "greedy": 0.7418561770129072
+      },
+      "retention": 1.0530179445350734,
+      "retention_greedy": 1.0588235294117647,
+      "controls": {
+        "random_rotation": 0.1628764597418562,
+        "shuffled_keys": 0.1782421634910879,
+        "mean_key": 0.2077443146896128
+      },
+      "val_grid": [
+        {
+          "donor_layer": 1,
+          "recipient_layer": 1,
+          "acc": 0.274
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 3,
+          "acc": 0.31
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 5,
+          "acc": 0.336
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 7,
+          "acc": 0.386
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 9,
+          "acc": 0.408
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 11,
+          "acc": 0.392
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 13,
+          "acc": 0.41
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 15,
+          "acc": 0.422
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 17,
+          "acc": 0.406
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 19,
+          "acc": 0.316
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 21,
+          "acc": 0.024
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 23,
+          "acc": 0.008
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 25,
+          "acc": 0.008
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 27,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 1,
+          "acc": 0.298
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 3,
+          "acc": 0.406
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 5,
+          "acc": 0.466
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 7,
+          "acc": 0.502
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 9,
+          "acc": 0.506
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 11,
+          "acc": 0.49
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 13,
+          "acc": 0.478
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 15,
+          "acc": 0.506
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 17,
+          "acc": 0.486
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 19,
+          "acc": 0.384
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 21,
+          "acc": 0.034
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 23,
+          "acc": 0.008
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 25,
+          "acc": 0.008
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 27,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 1,
+          "acc": 0.314
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 3,
+          "acc": 0.52
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 5,
+          "acc": 0.582
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 7,
+          "acc": 0.632
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 9,
+          "acc": 0.654
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 11,
+          "acc": 0.62
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 13,
+          "acc": 0.616
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 15,
+          "acc": 0.644
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 17,
+          "acc": 0.632
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 19,
+          "acc": 0.482
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 21,
+          "acc": 0.04
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 23,
+          "acc": 0.012
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 25,
+          "acc": 0.008
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 27,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 1,
+          "acc": 0.4
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 3,
+          "acc": 0.578
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 5,
+          "acc": 0.654
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 7,
+          "acc": 0.742
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 9,
+          "acc": 0.758
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 11,
+          "acc": 0.742
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 13,
+          "acc": 0.734
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 15,
+          "acc": 0.73
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 17,
+          "acc": 0.714
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 19,
+          "acc": 0.578
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 21,
+          "acc": 0.062
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 23,
+          "acc": 0.008
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 25,
+          "acc": 0.006
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 27,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 1,
+          "acc": 0.364
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 3,
+          "acc": 0.564
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 5,
+          "acc": 0.664
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 7,
+          "acc": 0.744
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 9,
+          "acc": 0.782
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 11,
+          "acc": 0.748
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 13,
+          "acc": 0.77
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 15,
+          "acc": 0.768
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 17,
+          "acc": 0.732
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 19,
+          "acc": 0.598
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 21,
+          "acc": 0.062
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 23,
+          "acc": 0.008
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 25,
+          "acc": 0.008
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 27,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 1,
+          "acc": 0.358
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 3,
+          "acc": 0.58
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 5,
+          "acc": 0.662
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 7,
+          "acc": 0.752
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 9,
+          "acc": 0.746
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 11,
+          "acc": 0.74
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 13,
+          "acc": 0.764
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 15,
+          "acc": 0.77
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 17,
+          "acc": 0.732
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 19,
+          "acc": 0.576
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 21,
+          "acc": 0.066
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 23,
+          "acc": 0.006
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 25,
+          "acc": 0.006
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 27,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 1,
+          "acc": 0.354
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 3,
+          "acc": 0.582
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 5,
+          "acc": 0.686
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 7,
+          "acc": 0.764
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 9,
+          "acc": 0.754
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 11,
+          "acc": 0.758
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 13,
+          "acc": 0.76
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 15,
+          "acc": 0.768
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 17,
+          "acc": 0.736
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 19,
+          "acc": 0.59
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 21,
+          "acc": 0.072
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 23,
+          "acc": 0.01
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 25,
+          "acc": 0.006
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 27,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 1,
+          "acc": 0.422
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 3,
+          "acc": 0.606
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 5,
+          "acc": 0.712
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 7,
+          "acc": 0.776
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 9,
+          "acc": 0.768
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 11,
+          "acc": 0.764
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 13,
+          "acc": 0.768
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 15,
+          "acc": 0.79
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 17,
+          "acc": 0.762
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 19,
+          "acc": 0.606
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 21,
+          "acc": 0.07
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 23,
+          "acc": 0.006
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 25,
+          "acc": 0.006
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 27,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 1,
+          "acc": 0.396
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 3,
+          "acc": 0.624
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 5,
+          "acc": 0.696
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 7,
+          "acc": 0.776
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 9,
+          "acc": 0.788
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 11,
+          "acc": 0.76
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 13,
+          "acc": 0.77
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 15,
+          "acc": 0.788
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 17,
+          "acc": 0.78
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 19,
+          "acc": 0.634
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 21,
+          "acc": 0.08
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 23,
+          "acc": 0.008
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 25,
+          "acc": 0.006
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 27,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 1,
+          "acc": 0.42
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 3,
+          "acc": 0.632
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 5,
+          "acc": 0.734
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 7,
+          "acc": 0.8
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 9,
+          "acc": 0.796
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 11,
+          "acc": 0.768
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 13,
+          "acc": 0.778
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 15,
+          "acc": 0.8
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 17,
+          "acc": 0.782
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 19,
+          "acc": 0.654
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 21,
+          "acc": 0.088
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 23,
+          "acc": 0.01
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 25,
+          "acc": 0.006
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 27,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 1,
+          "acc": 0.396
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 3,
+          "acc": 0.608
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 5,
+          "acc": 0.718
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 7,
+          "acc": 0.794
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 9,
+          "acc": 0.786
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 11,
+          "acc": 0.744
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 13,
+          "acc": 0.778
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 15,
+          "acc": 0.802
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 17,
+          "acc": 0.778
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 19,
+          "acc": 0.648
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 21,
+          "acc": 0.08
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 23,
+          "acc": 0.008
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 25,
+          "acc": 0.006
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 27,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 1,
+          "acc": 0.414
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 3,
+          "acc": 0.606
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 5,
+          "acc": 0.7
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 7,
+          "acc": 0.762
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 9,
+          "acc": 0.76
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 11,
+          "acc": 0.746
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 13,
+          "acc": 0.784
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 15,
+          "acc": 0.792
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 17,
+          "acc": 0.766
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 19,
+          "acc": 0.638
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 21,
+          "acc": 0.086
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 23,
+          "acc": 0.012
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 25,
+          "acc": 0.006
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 27,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 1,
+          "acc": 0.366
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 3,
+          "acc": 0.572
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 5,
+          "acc": 0.678
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 7,
+          "acc": 0.728
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 9,
+          "acc": 0.738
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 11,
+          "acc": 0.71
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 13,
+          "acc": 0.734
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 15,
+          "acc": 0.77
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 17,
+          "acc": 0.744
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 19,
+          "acc": 0.608
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 21,
+          "acc": 0.082
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 23,
+          "acc": 0.012
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 25,
+          "acc": 0.008
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 27,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 1,
+          "acc": 0.368
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 3,
+          "acc": 0.588
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 5,
+          "acc": 0.65
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 7,
+          "acc": 0.714
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 9,
+          "acc": 0.72
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 11,
+          "acc": 0.712
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 13,
+          "acc": 0.708
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 15,
+          "acc": 0.742
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 17,
+          "acc": 0.718
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 19,
+          "acc": 0.602
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 21,
+          "acc": 0.078
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 23,
+          "acc": 0.012
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 25,
+          "acc": 0.006
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 27,
+          "acc": 0.0
+        }
+      ]
+    },
+    {
+      "donor": "qwen3-0.6b",
+      "recipient": "gemma3-1b",
+      "n_train": 3782,
+      "n_val": 500,
+      "n_test": 1520,
+      "donor_layer": 27,
+      "recipient_layer": 12,
+      "scale": 2.466233016306265,
+      "transfer": {
+        "first_token": 0.7907894736842105,
+        "greedy": 0.7756578947368421
+      },
+      "self_swap": {
+        "first_token": 0.8111842105263158,
+        "greedy": 0.7986842105263158
+      },
+      "retention": 0.9748580697485806,
+      "retention_greedy": 0.971169686985173,
+      "controls": {
+        "random_rotation": 0.22894736842105262,
+        "shuffled_keys": 0.2493421052631579,
+        "mean_key": 0.2578947368421053
+      },
+      "val_grid": [
+        {
+          "donor_layer": 1,
+          "recipient_layer": 1,
+          "acc": 0.23
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 3,
+          "acc": 0.282
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 5,
+          "acc": 0.394
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 7,
+          "acc": 0.472
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 8,
+          "acc": 0.474
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 10,
+          "acc": 0.494
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 12,
+          "acc": 0.488
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 14,
+          "acc": 0.438
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 16,
+          "acc": 0.204
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 18,
+          "acc": 0.052
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 19,
+          "acc": 0.036
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 21,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 23,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 25,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 1,
+          "acc": 0.224
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 3,
+          "acc": 0.33
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 5,
+          "acc": 0.458
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 7,
+          "acc": 0.502
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 8,
+          "acc": 0.522
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 10,
+          "acc": 0.528
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 12,
+          "acc": 0.508
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 14,
+          "acc": 0.47
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 16,
+          "acc": 0.216
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 18,
+          "acc": 0.052
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 19,
+          "acc": 0.032
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 21,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 23,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 25,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 1,
+          "acc": 0.282
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 3,
+          "acc": 0.394
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 5,
+          "acc": 0.564
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 7,
+          "acc": 0.58
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 8,
+          "acc": 0.618
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 10,
+          "acc": 0.584
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 12,
+          "acc": 0.598
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 14,
+          "acc": 0.578
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 16,
+          "acc": 0.292
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 18,
+          "acc": 0.072
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 19,
+          "acc": 0.04
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 21,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 23,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 25,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 1,
+          "acc": 0.296
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 3,
+          "acc": 0.526
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 5,
+          "acc": 0.606
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 7,
+          "acc": 0.676
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 8,
+          "acc": 0.67
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 10,
+          "acc": 0.658
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 12,
+          "acc": 0.658
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 14,
+          "acc": 0.636
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 16,
+          "acc": 0.338
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 18,
+          "acc": 0.08
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 19,
+          "acc": 0.046
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 21,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 23,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 25,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 1,
+          "acc": 0.408
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 3,
+          "acc": 0.562
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 5,
+          "acc": 0.654
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 7,
+          "acc": 0.7
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 8,
+          "acc": 0.708
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 10,
+          "acc": 0.712
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 12,
+          "acc": 0.716
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 14,
+          "acc": 0.682
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 16,
+          "acc": 0.422
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 18,
+          "acc": 0.128
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 19,
+          "acc": 0.082
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 21,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 23,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 25,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 1,
+          "acc": 0.424
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 3,
+          "acc": 0.604
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 5,
+          "acc": 0.716
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 7,
+          "acc": 0.73
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 8,
+          "acc": 0.728
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 10,
+          "acc": 0.726
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 12,
+          "acc": 0.724
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 14,
+          "acc": 0.702
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 16,
+          "acc": 0.444
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 18,
+          "acc": 0.16
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 19,
+          "acc": 0.114
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 21,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 23,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 25,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 1,
+          "acc": 0.436
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 3,
+          "acc": 0.58
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 5,
+          "acc": 0.68
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 7,
+          "acc": 0.734
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 8,
+          "acc": 0.726
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 10,
+          "acc": 0.716
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 12,
+          "acc": 0.712
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 14,
+          "acc": 0.69
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 16,
+          "acc": 0.43
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 18,
+          "acc": 0.146
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 19,
+          "acc": 0.1
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 21,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 23,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 25,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 1,
+          "acc": 0.394
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 3,
+          "acc": 0.562
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 5,
+          "acc": 0.706
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 7,
+          "acc": 0.726
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 8,
+          "acc": 0.712
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 10,
+          "acc": 0.716
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 12,
+          "acc": 0.716
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 14,
+          "acc": 0.684
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 16,
+          "acc": 0.418
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 18,
+          "acc": 0.14
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 19,
+          "acc": 0.1
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 21,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 23,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 25,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 1,
+          "acc": 0.404
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 3,
+          "acc": 0.588
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 5,
+          "acc": 0.692
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 7,
+          "acc": 0.724
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 8,
+          "acc": 0.714
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 10,
+          "acc": 0.718
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 12,
+          "acc": 0.702
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 14,
+          "acc": 0.674
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 16,
+          "acc": 0.402
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 18,
+          "acc": 0.134
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 19,
+          "acc": 0.09
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 21,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 23,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 25,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 1,
+          "acc": 0.37
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 3,
+          "acc": 0.59
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 5,
+          "acc": 0.692
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 7,
+          "acc": 0.734
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 8,
+          "acc": 0.736
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 10,
+          "acc": 0.724
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 12,
+          "acc": 0.73
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 14,
+          "acc": 0.692
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 16,
+          "acc": 0.43
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 18,
+          "acc": 0.13
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 19,
+          "acc": 0.102
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 21,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 23,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 25,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 1,
+          "acc": 0.37
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 3,
+          "acc": 0.58
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 5,
+          "acc": 0.718
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 7,
+          "acc": 0.764
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 8,
+          "acc": 0.764
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 10,
+          "acc": 0.74
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 12,
+          "acc": 0.748
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 14,
+          "acc": 0.728
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 16,
+          "acc": 0.422
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 18,
+          "acc": 0.128
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 19,
+          "acc": 0.094
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 21,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 23,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 25,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 1,
+          "acc": 0.414
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 3,
+          "acc": 0.58
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 5,
+          "acc": 0.744
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 7,
+          "acc": 0.786
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 8,
+          "acc": 0.77
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 10,
+          "acc": 0.766
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 12,
+          "acc": 0.764
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 14,
+          "acc": 0.756
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 16,
+          "acc": 0.448
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 18,
+          "acc": 0.146
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 19,
+          "acc": 0.102
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 21,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 23,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 25,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 1,
+          "acc": 0.404
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 3,
+          "acc": 0.58
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 5,
+          "acc": 0.73
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 7,
+          "acc": 0.762
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 8,
+          "acc": 0.754
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 10,
+          "acc": 0.76
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 12,
+          "acc": 0.778
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 14,
+          "acc": 0.756
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 16,
+          "acc": 0.466
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 18,
+          "acc": 0.158
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 19,
+          "acc": 0.108
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 21,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 23,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 25,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 1,
+          "acc": 0.396
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 3,
+          "acc": 0.574
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 5,
+          "acc": 0.724
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 7,
+          "acc": 0.766
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 8,
+          "acc": 0.748
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 10,
+          "acc": 0.786
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 12,
+          "acc": 0.798
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 14,
+          "acc": 0.78
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 16,
+          "acc": 0.494
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 18,
+          "acc": 0.184
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 19,
+          "acc": 0.146
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 21,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 23,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 25,
+          "acc": 0.0
+        }
+      ]
+    },
+    {
+      "donor": "llama3.2-3b",
+      "recipient": "gemma3-1b",
+      "n_train": 5155,
+      "n_val": 500,
+      "n_test": 2000,
+      "donor_layer": 23,
+      "recipient_layer": 12,
+      "scale": 30.764811678503335,
+      "transfer": {
+        "first_token": 0.823,
+        "greedy": 0.8085
+      },
+      "self_swap": {
+        "first_token": 0.786,
+        "greedy": 0.765
+      },
+      "retention": 1.0470737913486003,
+      "retention_greedy": 1.0568627450980392,
+      "controls": {
+        "random_rotation": 0.1145,
+        "shuffled_keys": 0.1685,
+        "mean_key": 0.2145
+      },
+      "val_grid": [
+        {
+          "donor_layer": 1,
+          "recipient_layer": 1,
+          "acc": 0.16
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 3,
+          "acc": 0.244
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 5,
+          "acc": 0.318
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 7,
+          "acc": 0.38
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 8,
+          "acc": 0.37
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 10,
+          "acc": 0.38
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 12,
+          "acc": 0.376
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 14,
+          "acc": 0.356
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 16,
+          "acc": 0.166
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 18,
+          "acc": 0.05
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 19,
+          "acc": 0.032
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 21,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 23,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 25,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 1,
+          "acc": 0.236
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 3,
+          "acc": 0.334
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 5,
+          "acc": 0.448
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 7,
+          "acc": 0.478
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 8,
+          "acc": 0.482
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 10,
+          "acc": 0.496
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 12,
+          "acc": 0.49
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 14,
+          "acc": 0.472
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 16,
+          "acc": 0.23
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 18,
+          "acc": 0.052
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 19,
+          "acc": 0.036
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 21,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 23,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 25,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 1,
+          "acc": 0.258
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 3,
+          "acc": 0.488
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 5,
+          "acc": 0.618
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 7,
+          "acc": 0.65
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 8,
+          "acc": 0.666
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 10,
+          "acc": 0.644
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 12,
+          "acc": 0.64
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 14,
+          "acc": 0.63
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 16,
+          "acc": 0.298
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 18,
+          "acc": 0.068
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 19,
+          "acc": 0.044
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 21,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 23,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 25,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 1,
+          "acc": 0.306
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 3,
+          "acc": 0.544
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 5,
+          "acc": 0.65
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 7,
+          "acc": 0.704
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 8,
+          "acc": 0.72
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 10,
+          "acc": 0.728
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 12,
+          "acc": 0.738
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 14,
+          "acc": 0.718
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 16,
+          "acc": 0.39
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 18,
+          "acc": 0.088
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 19,
+          "acc": 0.068
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 21,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 23,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 25,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 1,
+          "acc": 0.296
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 3,
+          "acc": 0.568
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 5,
+          "acc": 0.694
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 7,
+          "acc": 0.716
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 8,
+          "acc": 0.742
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 10,
+          "acc": 0.734
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 12,
+          "acc": 0.752
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 14,
+          "acc": 0.732
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 16,
+          "acc": 0.41
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 18,
+          "acc": 0.104
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 19,
+          "acc": 0.074
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 21,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 23,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 25,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 1,
+          "acc": 0.27
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 3,
+          "acc": 0.542
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 5,
+          "acc": 0.672
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 7,
+          "acc": 0.738
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 8,
+          "acc": 0.748
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 10,
+          "acc": 0.76
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 12,
+          "acc": 0.754
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 14,
+          "acc": 0.732
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 16,
+          "acc": 0.4
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 18,
+          "acc": 0.098
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 19,
+          "acc": 0.07
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 21,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 23,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 25,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 1,
+          "acc": 0.294
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 3,
+          "acc": 0.576
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 5,
+          "acc": 0.7
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 7,
+          "acc": 0.746
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 8,
+          "acc": 0.764
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 10,
+          "acc": 0.754
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 12,
+          "acc": 0.772
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 14,
+          "acc": 0.74
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 16,
+          "acc": 0.404
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 18,
+          "acc": 0.116
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 19,
+          "acc": 0.078
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 21,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 23,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 25,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 1,
+          "acc": 0.352
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 3,
+          "acc": 0.598
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 5,
+          "acc": 0.714
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 7,
+          "acc": 0.744
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 8,
+          "acc": 0.76
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 10,
+          "acc": 0.768
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 12,
+          "acc": 0.778
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 14,
+          "acc": 0.756
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 16,
+          "acc": 0.426
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 18,
+          "acc": 0.116
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 19,
+          "acc": 0.074
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 21,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 23,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 25,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 1,
+          "acc": 0.37
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 3,
+          "acc": 0.584
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 5,
+          "acc": 0.728
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 7,
+          "acc": 0.758
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 8,
+          "acc": 0.768
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 10,
+          "acc": 0.782
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 12,
+          "acc": 0.796
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 14,
+          "acc": 0.762
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 16,
+          "acc": 0.43
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 18,
+          "acc": 0.112
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 19,
+          "acc": 0.076
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 21,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 23,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 25,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 1,
+          "acc": 0.382
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 3,
+          "acc": 0.598
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 5,
+          "acc": 0.73
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 7,
+          "acc": 0.76
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 8,
+          "acc": 0.78
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 10,
+          "acc": 0.77
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 12,
+          "acc": 0.788
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 14,
+          "acc": 0.774
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 16,
+          "acc": 0.454
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 18,
+          "acc": 0.118
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 19,
+          "acc": 0.088
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 21,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 23,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 25,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 1,
+          "acc": 0.382
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 3,
+          "acc": 0.604
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 5,
+          "acc": 0.734
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 7,
+          "acc": 0.758
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 8,
+          "acc": 0.774
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 10,
+          "acc": 0.77
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 12,
+          "acc": 0.788
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 14,
+          "acc": 0.762
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 16,
+          "acc": 0.462
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 18,
+          "acc": 0.126
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 19,
+          "acc": 0.08
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 21,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 23,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 25,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 1,
+          "acc": 0.384
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 3,
+          "acc": 0.592
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 5,
+          "acc": 0.732
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 7,
+          "acc": 0.752
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 8,
+          "acc": 0.758
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 10,
+          "acc": 0.772
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 12,
+          "acc": 0.798
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 14,
+          "acc": 0.758
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 16,
+          "acc": 0.46
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 18,
+          "acc": 0.124
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 19,
+          "acc": 0.09
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 21,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 23,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 25,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 1,
+          "acc": 0.388
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 3,
+          "acc": 0.558
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 5,
+          "acc": 0.706
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 7,
+          "acc": 0.728
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 8,
+          "acc": 0.746
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 10,
+          "acc": 0.746
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 12,
+          "acc": 0.776
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 14,
+          "acc": 0.74
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 16,
+          "acc": 0.448
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 18,
+          "acc": 0.128
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 19,
+          "acc": 0.072
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 21,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 23,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 25,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 1,
+          "acc": 0.358
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 3,
+          "acc": 0.54
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 5,
+          "acc": 0.694
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 7,
+          "acc": 0.714
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 8,
+          "acc": 0.718
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 10,
+          "acc": 0.748
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 12,
+          "acc": 0.774
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 14,
+          "acc": 0.736
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 16,
+          "acc": 0.462
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 18,
+          "acc": 0.126
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 19,
+          "acc": 0.084
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 21,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 23,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 25,
+          "acc": 0.0
+        }
+      ]
+    },
+    {
+      "donor": "qwen3-0.6b",
+      "recipient": "llama3.2-3b",
+      "n_train": 4031,
+      "n_val": 500,
+      "n_test": 1637,
+      "donor_layer": 23,
+      "recipient_layer": 9,
+      "scale": 0.02769019867229795,
+      "transfer": {
+        "first_token": 0.7794746487477092,
+        "greedy": 0.7715332926084301
+      },
+      "self_swap": {
+        "first_token": 0.8698839340256567,
+        "greedy": 0.853390348197923
+      },
+      "retention": 0.8960674157303371,
+      "retention_greedy": 0.9040801717967072,
+      "controls": {
+        "random_rotation": 0.16982284667073916,
+        "shuffled_keys": 0.12156383628588882,
+        "mean_key": 0.1386682956627978
+      },
+      "val_grid": [
+        {
+          "donor_layer": 1,
+          "recipient_layer": 1,
+          "acc": 0.262
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 3,
+          "acc": 0.398
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 5,
+          "acc": 0.42
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 7,
+          "acc": 0.398
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 9,
+          "acc": 0.456
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 11,
+          "acc": 0.452
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 13,
+          "acc": 0.418
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 15,
+          "acc": 0.226
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 17,
+          "acc": 0.038
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 19,
+          "acc": 0.018
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 21,
+          "acc": 0.02
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 23,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 25,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 27,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 1,
+          "acc": 0.336
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 3,
+          "acc": 0.468
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 5,
+          "acc": 0.496
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 7,
+          "acc": 0.494
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 9,
+          "acc": 0.524
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 11,
+          "acc": 0.512
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 13,
+          "acc": 0.462
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 15,
+          "acc": 0.274
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 17,
+          "acc": 0.048
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 19,
+          "acc": 0.022
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 21,
+          "acc": 0.018
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 23,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 25,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 27,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 1,
+          "acc": 0.378
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 3,
+          "acc": 0.568
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 5,
+          "acc": 0.622
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 7,
+          "acc": 0.606
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 9,
+          "acc": 0.644
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 11,
+          "acc": 0.654
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 13,
+          "acc": 0.6
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 15,
+          "acc": 0.356
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 17,
+          "acc": 0.106
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 19,
+          "acc": 0.036
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 21,
+          "acc": 0.038
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 23,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 25,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 27,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 1,
+          "acc": 0.366
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 3,
+          "acc": 0.584
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 5,
+          "acc": 0.634
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 7,
+          "acc": 0.632
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 9,
+          "acc": 0.704
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 11,
+          "acc": 0.69
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 13,
+          "acc": 0.63
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 15,
+          "acc": 0.4
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 17,
+          "acc": 0.118
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 19,
+          "acc": 0.044
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 21,
+          "acc": 0.048
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 23,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 25,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 27,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 1,
+          "acc": 0.408
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 3,
+          "acc": 0.628
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 5,
+          "acc": 0.706
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 7,
+          "acc": 0.708
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 9,
+          "acc": 0.762
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 11,
+          "acc": 0.758
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 13,
+          "acc": 0.702
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 15,
+          "acc": 0.474
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 17,
+          "acc": 0.17
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 19,
+          "acc": 0.076
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 21,
+          "acc": 0.084
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 23,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 25,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 9,
+          "recipient_layer": 27,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 1,
+          "acc": 0.414
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 3,
+          "acc": 0.634
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 5,
+          "acc": 0.714
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 7,
+          "acc": 0.752
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 9,
+          "acc": 0.776
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 11,
+          "acc": 0.776
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 13,
+          "acc": 0.72
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 15,
+          "acc": 0.496
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 17,
+          "acc": 0.196
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 19,
+          "acc": 0.106
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 21,
+          "acc": 0.11
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 23,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 25,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 11,
+          "recipient_layer": 27,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 1,
+          "acc": 0.416
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 3,
+          "acc": 0.632
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 5,
+          "acc": 0.698
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 7,
+          "acc": 0.72
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 9,
+          "acc": 0.762
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 11,
+          "acc": 0.76
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 13,
+          "acc": 0.708
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 15,
+          "acc": 0.478
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 17,
+          "acc": 0.174
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 19,
+          "acc": 0.094
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 21,
+          "acc": 0.088
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 23,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 25,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 13,
+          "recipient_layer": 27,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 1,
+          "acc": 0.408
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 3,
+          "acc": 0.632
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 5,
+          "acc": 0.696
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 7,
+          "acc": 0.714
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 9,
+          "acc": 0.764
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 11,
+          "acc": 0.756
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 13,
+          "acc": 0.712
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 15,
+          "acc": 0.472
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 17,
+          "acc": 0.178
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 19,
+          "acc": 0.078
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 21,
+          "acc": 0.086
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 23,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 25,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 15,
+          "recipient_layer": 27,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 1,
+          "acc": 0.398
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 3,
+          "acc": 0.614
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 5,
+          "acc": 0.692
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 7,
+          "acc": 0.714
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 9,
+          "acc": 0.752
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 11,
+          "acc": 0.762
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 13,
+          "acc": 0.716
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 15,
+          "acc": 0.466
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 17,
+          "acc": 0.182
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 19,
+          "acc": 0.072
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 21,
+          "acc": 0.072
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 23,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 25,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 17,
+          "recipient_layer": 27,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 1,
+          "acc": 0.368
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 3,
+          "acc": 0.632
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 5,
+          "acc": 0.696
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 7,
+          "acc": 0.724
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 9,
+          "acc": 0.77
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 11,
+          "acc": 0.76
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 13,
+          "acc": 0.73
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 15,
+          "acc": 0.466
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 17,
+          "acc": 0.186
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 19,
+          "acc": 0.076
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 21,
+          "acc": 0.078
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 23,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 25,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 27,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 1,
+          "acc": 0.372
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 3,
+          "acc": 0.634
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 5,
+          "acc": 0.716
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 7,
+          "acc": 0.756
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 9,
+          "acc": 0.796
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 11,
+          "acc": 0.788
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 13,
+          "acc": 0.734
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 15,
+          "acc": 0.472
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 17,
+          "acc": 0.16
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 19,
+          "acc": 0.07
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 21,
+          "acc": 0.072
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 23,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 25,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 27,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 1,
+          "acc": 0.366
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 3,
+          "acc": 0.634
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 5,
+          "acc": 0.73
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 7,
+          "acc": 0.77
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 9,
+          "acc": 0.812
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 11,
+          "acc": 0.806
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 13,
+          "acc": 0.77
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 15,
+          "acc": 0.494
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 17,
+          "acc": 0.166
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 19,
+          "acc": 0.08
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 21,
+          "acc": 0.09
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 23,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 25,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 27,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 1,
+          "acc": 0.37
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 3,
+          "acc": 0.646
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 5,
+          "acc": 0.7
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 7,
+          "acc": 0.77
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 9,
+          "acc": 0.81
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 11,
+          "acc": 0.804
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 13,
+          "acc": 0.786
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 15,
+          "acc": 0.494
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 17,
+          "acc": 0.174
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 19,
+          "acc": 0.088
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 21,
+          "acc": 0.09
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 23,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 25,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 27,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 1,
+          "acc": 0.31
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 3,
+          "acc": 0.638
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 5,
+          "acc": 0.686
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 7,
+          "acc": 0.744
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 9,
+          "acc": 0.8
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 11,
+          "acc": 0.804
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 13,
+          "acc": 0.768
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 15,
+          "acc": 0.49
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 17,
+          "acc": 0.162
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 19,
+          "acc": 0.084
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 21,
+          "acc": 0.084
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 23,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 25,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 27,
+          "recipient_layer": 27,
+          "acc": 0.002
+        }
+      ]
+    },
+    {
+      "donor": "gemma3-1b",
+      "recipient": "llama3.2-3b",
+      "n_train": 5155,
+      "n_val": 500,
+      "n_test": 2000,
+      "donor_layer": 18,
+      "recipient_layer": 9,
+      "scale": 0.00152582716150234,
+      "transfer": {
+        "first_token": 0.7505,
+        "greedy": 0.739
+      },
+      "self_swap": {
+        "first_token": 0.876,
+        "greedy": 0.857
+      },
+      "retention": 0.8567351598173515,
+      "retention_greedy": 0.8623103850641773,
+      "controls": {
+        "random_rotation": 0.121,
+        "shuffled_keys": 0.116,
+        "mean_key": 0.1075
+      },
+      "val_grid": [
+        {
+          "donor_layer": 1,
+          "recipient_layer": 1,
+          "acc": 0.178
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 3,
+          "acc": 0.236
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 5,
+          "acc": 0.286
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 7,
+          "acc": 0.33
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 9,
+          "acc": 0.372
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 11,
+          "acc": 0.362
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 13,
+          "acc": 0.348
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 15,
+          "acc": 0.196
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 17,
+          "acc": 0.02
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 19,
+          "acc": 0.008
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 21,
+          "acc": 0.008
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 23,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 25,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 1,
+          "recipient_layer": 27,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 1,
+          "acc": 0.206
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 3,
+          "acc": 0.258
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 5,
+          "acc": 0.314
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 7,
+          "acc": 0.366
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 9,
+          "acc": 0.4
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 11,
+          "acc": 0.406
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 13,
+          "acc": 0.398
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 15,
+          "acc": 0.202
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 17,
+          "acc": 0.034
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 19,
+          "acc": 0.008
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 21,
+          "acc": 0.01
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 23,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 25,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 3,
+          "recipient_layer": 27,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 1,
+          "acc": 0.19
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 3,
+          "acc": 0.32
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 5,
+          "acc": 0.384
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 7,
+          "acc": 0.448
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 9,
+          "acc": 0.498
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 11,
+          "acc": 0.518
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 13,
+          "acc": 0.472
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 15,
+          "acc": 0.258
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 17,
+          "acc": 0.044
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 19,
+          "acc": 0.01
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 21,
+          "acc": 0.016
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 23,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 25,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 5,
+          "recipient_layer": 27,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 1,
+          "acc": 0.184
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 3,
+          "acc": 0.416
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 5,
+          "acc": 0.558
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 7,
+          "acc": 0.592
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 9,
+          "acc": 0.64
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 11,
+          "acc": 0.65
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 13,
+          "acc": 0.616
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 15,
+          "acc": 0.386
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 17,
+          "acc": 0.084
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 19,
+          "acc": 0.024
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 21,
+          "acc": 0.038
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 23,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 25,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 7,
+          "recipient_layer": 27,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 8,
+          "recipient_layer": 1,
+          "acc": 0.106
+        },
+        {
+          "donor_layer": 8,
+          "recipient_layer": 3,
+          "acc": 0.384
+        },
+        {
+          "donor_layer": 8,
+          "recipient_layer": 5,
+          "acc": 0.496
+        },
+        {
+          "donor_layer": 8,
+          "recipient_layer": 7,
+          "acc": 0.562
+        },
+        {
+          "donor_layer": 8,
+          "recipient_layer": 9,
+          "acc": 0.636
+        },
+        {
+          "donor_layer": 8,
+          "recipient_layer": 11,
+          "acc": 0.612
+        },
+        {
+          "donor_layer": 8,
+          "recipient_layer": 13,
+          "acc": 0.576
+        },
+        {
+          "donor_layer": 8,
+          "recipient_layer": 15,
+          "acc": 0.34
+        },
+        {
+          "donor_layer": 8,
+          "recipient_layer": 17,
+          "acc": 0.074
+        },
+        {
+          "donor_layer": 8,
+          "recipient_layer": 19,
+          "acc": 0.028
+        },
+        {
+          "donor_layer": 8,
+          "recipient_layer": 21,
+          "acc": 0.026
+        },
+        {
+          "donor_layer": 8,
+          "recipient_layer": 23,
+          "acc": 0.006
+        },
+        {
+          "donor_layer": 8,
+          "recipient_layer": 25,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 8,
+          "recipient_layer": 27,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 10,
+          "recipient_layer": 1,
+          "acc": 0.134
+        },
+        {
+          "donor_layer": 10,
+          "recipient_layer": 3,
+          "acc": 0.408
+        },
+        {
+          "donor_layer": 10,
+          "recipient_layer": 5,
+          "acc": 0.496
+        },
+        {
+          "donor_layer": 10,
+          "recipient_layer": 7,
+          "acc": 0.568
+        },
+        {
+          "donor_layer": 10,
+          "recipient_layer": 9,
+          "acc": 0.652
+        },
+        {
+          "donor_layer": 10,
+          "recipient_layer": 11,
+          "acc": 0.638
+        },
+        {
+          "donor_layer": 10,
+          "recipient_layer": 13,
+          "acc": 0.588
+        },
+        {
+          "donor_layer": 10,
+          "recipient_layer": 15,
+          "acc": 0.36
+        },
+        {
+          "donor_layer": 10,
+          "recipient_layer": 17,
+          "acc": 0.086
+        },
+        {
+          "donor_layer": 10,
+          "recipient_layer": 19,
+          "acc": 0.026
+        },
+        {
+          "donor_layer": 10,
+          "recipient_layer": 21,
+          "acc": 0.036
+        },
+        {
+          "donor_layer": 10,
+          "recipient_layer": 23,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 10,
+          "recipient_layer": 25,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 10,
+          "recipient_layer": 27,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 12,
+          "recipient_layer": 1,
+          "acc": 0.118
+        },
+        {
+          "donor_layer": 12,
+          "recipient_layer": 3,
+          "acc": 0.404
+        },
+        {
+          "donor_layer": 12,
+          "recipient_layer": 5,
+          "acc": 0.5
+        },
+        {
+          "donor_layer": 12,
+          "recipient_layer": 7,
+          "acc": 0.59
+        },
+        {
+          "donor_layer": 12,
+          "recipient_layer": 9,
+          "acc": 0.626
+        },
+        {
+          "donor_layer": 12,
+          "recipient_layer": 11,
+          "acc": 0.638
+        },
+        {
+          "donor_layer": 12,
+          "recipient_layer": 13,
+          "acc": 0.604
+        },
+        {
+          "donor_layer": 12,
+          "recipient_layer": 15,
+          "acc": 0.344
+        },
+        {
+          "donor_layer": 12,
+          "recipient_layer": 17,
+          "acc": 0.084
+        },
+        {
+          "donor_layer": 12,
+          "recipient_layer": 19,
+          "acc": 0.026
+        },
+        {
+          "donor_layer": 12,
+          "recipient_layer": 21,
+          "acc": 0.034
+        },
+        {
+          "donor_layer": 12,
+          "recipient_layer": 23,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 12,
+          "recipient_layer": 25,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 12,
+          "recipient_layer": 27,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 14,
+          "recipient_layer": 1,
+          "acc": 0.12
+        },
+        {
+          "donor_layer": 14,
+          "recipient_layer": 3,
+          "acc": 0.37
+        },
+        {
+          "donor_layer": 14,
+          "recipient_layer": 5,
+          "acc": 0.494
+        },
+        {
+          "donor_layer": 14,
+          "recipient_layer": 7,
+          "acc": 0.554
+        },
+        {
+          "donor_layer": 14,
+          "recipient_layer": 9,
+          "acc": 0.62
+        },
+        {
+          "donor_layer": 14,
+          "recipient_layer": 11,
+          "acc": 0.63
+        },
+        {
+          "donor_layer": 14,
+          "recipient_layer": 13,
+          "acc": 0.57
+        },
+        {
+          "donor_layer": 14,
+          "recipient_layer": 15,
+          "acc": 0.31
+        },
+        {
+          "donor_layer": 14,
+          "recipient_layer": 17,
+          "acc": 0.076
+        },
+        {
+          "donor_layer": 14,
+          "recipient_layer": 19,
+          "acc": 0.024
+        },
+        {
+          "donor_layer": 14,
+          "recipient_layer": 21,
+          "acc": 0.034
+        },
+        {
+          "donor_layer": 14,
+          "recipient_layer": 23,
+          "acc": 0.006
+        },
+        {
+          "donor_layer": 14,
+          "recipient_layer": 25,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 14,
+          "recipient_layer": 27,
+          "acc": 0.0
+        },
+        {
+          "donor_layer": 16,
+          "recipient_layer": 1,
+          "acc": 0.156
+        },
+        {
+          "donor_layer": 16,
+          "recipient_layer": 3,
+          "acc": 0.492
+        },
+        {
+          "donor_layer": 16,
+          "recipient_layer": 5,
+          "acc": 0.618
+        },
+        {
+          "donor_layer": 16,
+          "recipient_layer": 7,
+          "acc": 0.656
+        },
+        {
+          "donor_layer": 16,
+          "recipient_layer": 9,
+          "acc": 0.732
+        },
+        {
+          "donor_layer": 16,
+          "recipient_layer": 11,
+          "acc": 0.722
+        },
+        {
+          "donor_layer": 16,
+          "recipient_layer": 13,
+          "acc": 0.692
+        },
+        {
+          "donor_layer": 16,
+          "recipient_layer": 15,
+          "acc": 0.462
+        },
+        {
+          "donor_layer": 16,
+          "recipient_layer": 17,
+          "acc": 0.116
+        },
+        {
+          "donor_layer": 16,
+          "recipient_layer": 19,
+          "acc": 0.05
+        },
+        {
+          "donor_layer": 16,
+          "recipient_layer": 21,
+          "acc": 0.066
+        },
+        {
+          "donor_layer": 16,
+          "recipient_layer": 23,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 16,
+          "recipient_layer": 25,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 16,
+          "recipient_layer": 27,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 18,
+          "recipient_layer": 1,
+          "acc": 0.216
+        },
+        {
+          "donor_layer": 18,
+          "recipient_layer": 3,
+          "acc": 0.572
+        },
+        {
+          "donor_layer": 18,
+          "recipient_layer": 5,
+          "acc": 0.652
+        },
+        {
+          "donor_layer": 18,
+          "recipient_layer": 7,
+          "acc": 0.696
+        },
+        {
+          "donor_layer": 18,
+          "recipient_layer": 9,
+          "acc": 0.772
+        },
+        {
+          "donor_layer": 18,
+          "recipient_layer": 11,
+          "acc": 0.754
+        },
+        {
+          "donor_layer": 18,
+          "recipient_layer": 13,
+          "acc": 0.738
+        },
+        {
+          "donor_layer": 18,
+          "recipient_layer": 15,
+          "acc": 0.492
+        },
+        {
+          "donor_layer": 18,
+          "recipient_layer": 17,
+          "acc": 0.184
+        },
+        {
+          "donor_layer": 18,
+          "recipient_layer": 19,
+          "acc": 0.082
+        },
+        {
+          "donor_layer": 18,
+          "recipient_layer": 21,
+          "acc": 0.092
+        },
+        {
+          "donor_layer": 18,
+          "recipient_layer": 23,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 18,
+          "recipient_layer": 25,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 18,
+          "recipient_layer": 27,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 1,
+          "acc": 0.192
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 3,
+          "acc": 0.552
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 5,
+          "acc": 0.644
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 7,
+          "acc": 0.708
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 9,
+          "acc": 0.762
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 11,
+          "acc": 0.75
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 13,
+          "acc": 0.742
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 15,
+          "acc": 0.49
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 17,
+          "acc": 0.188
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 19,
+          "acc": 0.086
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 21,
+          "acc": 0.104
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 23,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 25,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 19,
+          "recipient_layer": 27,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 1,
+          "acc": 0.176
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 3,
+          "acc": 0.582
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 5,
+          "acc": 0.682
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 7,
+          "acc": 0.704
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 9,
+          "acc": 0.762
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 11,
+          "acc": 0.752
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 13,
+          "acc": 0.738
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 15,
+          "acc": 0.5
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 17,
+          "acc": 0.186
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 19,
+          "acc": 0.088
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 21,
+          "acc": 0.112
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 23,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 25,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 21,
+          "recipient_layer": 27,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 1,
+          "acc": 0.166
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 3,
+          "acc": 0.564
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 5,
+          "acc": 0.664
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 7,
+          "acc": 0.708
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 9,
+          "acc": 0.75
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 11,
+          "acc": 0.75
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 13,
+          "acc": 0.744
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 15,
+          "acc": 0.494
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 17,
+          "acc": 0.168
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 19,
+          "acc": 0.084
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 21,
+          "acc": 0.102
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 23,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 25,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 23,
+          "recipient_layer": 27,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 1,
+          "acc": 0.168
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 3,
+          "acc": 0.57
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 5,
+          "acc": 0.656
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 7,
+          "acc": 0.706
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 9,
+          "acc": 0.73
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 11,
+          "acc": 0.756
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 13,
+          "acc": 0.74
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 15,
+          "acc": 0.496
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 17,
+          "acc": 0.164
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 19,
+          "acc": 0.074
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 21,
+          "acc": 0.094
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 23,
+          "acc": 0.004
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 25,
+          "acc": 0.002
+        },
+        {
+          "donor_layer": 25,
+          "recipient_layer": 27,
+          "acc": 0.002
+        }
+      ]
+    }
+  ],
+  "median_retention": 0.984331689741547,
+  "gate_1_pass": true
+}

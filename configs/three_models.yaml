@@ -1,0 +1,22 @@
+# Three small models: E1 (direct maps for every pair) and E2 (the same pairs through a hub).
+# Facts: `sks build-facts --shots 3 --out data/facts_fs3.jsonl` (3 solved examples per prompt).
+write: repeat        # the key is written at every token of the base subject
+models: [qwen3-0.6b, gemma3-1b, llama3.2-3b]
+facts: data/facts_fs3.jsonl
+keys_dir: artifacts/keys_fs3
+out: results/e1/three_models.json        # E1 results; E2 reads its per-pair layers
+e2_out: results/e2/three_models.json
+
+layer_grid: 14       # candidate layers per model, evenly spaced; "all" for every layer
+n_val: 500           # swaps per (donor layer, recipient layer) cell during layer search
+n_test: 2000         # swaps for the reported numbers (capped by what both models recall)
+min_train: 200       # skip a pair with fewer shared training anchors than this
+e2_layer_grid: all   # E2's layer searches are one-dimensional, so every layer is cheap
+batch_size: 256
+seed: 0
+
+# E1's bar: median retention within 10 points of the 73% Plato's Key reports.
+gate: {reference: 0.73, tolerance: 0.10}
+
+# E2's bar: hub-routed accuracy keeps at least 95% of direct, median over pairs.
+gate_2: 0.95

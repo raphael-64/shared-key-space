@@ -1,0 +1,1057 @@
+{
+  "config": {
+    "write": "repeat",
+    "models": [
+      "llama3.2-3b",
+      "qwen3-0.6b",
+      "gemma3-1b",
+      "qwen2.5-7b",
+      "mistral-7b",
+      "gemma2-9b",
+      "llama3.1-8b",
+      "olmo2-7b"
+    ],
+    "hub": "llama3.2-3b",
+    "facts": "data/facts_fs3.jsonl",
+    "keys_dir": "artifacts/keys_fs3",
+    "e2_out": "results/e2/three_models.json",
+    "e4_out": "results/e4/eight_models.json",
+    "e2_layer_grid": "all",
+    "anchor_counts": [
+      500,
+      1000,
+      2500
+    ],
+    "n_val": 500,
+    "n_test": 2000,
+    "min_train": 200,
+    "batch_size": 256,
+    "seed": 0,
+    "max_drop_points": 3,
+    "out": "results/e1/eight_models.json",
+    "layer_grid": 14,
+    "gate": {
+      "reference": 0.73,
+      "tolerance": 0.1
+    },
+    "ci_out": "results/ci/eight_models.json",
+    "ci_reps": 2000,
+    "ci_hubs": {
+      "llama3.2-3b": "results/e4/eight_models.json",
+      "gemma3-1b": "results/e4/eight_models_gemma_hub.json"
+    }
+  },
+  "hub": "llama3.2-3b",
+  "hub_layer": 11,
+  "models": [
+    "llama3.2-3b",
+    "qwen3-0.6b",
+    "gemma3-1b",
+    "qwen2.5-7b",
+    "mistral-7b",
+    "gemma2-9b",
+    "llama3.1-8b",
+    "olmo2-7b"
+  ],
+  "missing_models": [],
+  "layers": {
+    "llama3.2-3b": {
+      "send": 22,
+      "recv": 11
+    },
+    "qwen3-0.6b": {
+      "send": 24,
+      "recv": 13
+    },
+    "gemma3-1b": {
+      "send": 25,
+      "recv": 12
+    },
+    "qwen2.5-7b": {
+      "send": 20,
+      "recv": 12
+    },
+    "mistral-7b": {
+      "send": 20,
+      "recv": 13
+    },
+    "gemma2-9b": {
+      "send": 21,
+      "recv": 14
+    },
+    "llama3.1-8b": {
+      "send": 17,
+      "recv": 10
+    },
+    "olmo2-7b": {
+      "send": 26,
+      "recv": 12
+    }
+  },
+  "growth": [
+    {
+      "n_models": 3,
+      "added": "gemma3-1b",
+      "pairs": 6,
+      "median_retention": 0.9703945705540143
+    },
+    {
+      "n_models": 4,
+      "added": "qwen2.5-7b",
+      "pairs": 12,
+      "median_retention": 0.938918327843607
+    },
+    {
+      "n_models": 5,
+      "added": "mistral-7b",
+      "pairs": 20,
+      "median_retention": 0.9443798933000762
+    },
+    {
+      "n_models": 6,
+      "added": "gemma2-9b",
+      "pairs": 30,
+      "median_retention": 0.9443798933000762
+    },
+    {
+      "n_models": 7,
+      "added": "llama3.1-8b",
+      "pairs": 42,
+      "median_retention": 0.9520640854472631
+    },
+    {
+      "n_models": 8,
+      "added": "olmo2-7b",
+      "pairs": 56,
+      "median_retention": 0.9520640854472631
+    }
+  ],
+  "drop_points": 1.8330485106751282,
+  "flat_from_3_to_n": true,
+  "anchor_sweep": [
+    {
+      "anchors": "500",
+      "median_retention": 0.7131654473979586
+    },
+    {
+      "anchors": "1000",
+      "median_retention": 0.8281577443322539
+    },
+    {
+      "anchors": "2500",
+      "median_retention": 0.9093090787716956
+    },
+    {
+      "anchors": "all",
+      "median_retention": 0.9520640854472631
+    }
+  ],
+  "families": {
+    "same_family": {
+      "pairs": 6,
+      "median_retention": 0.9666850481125092
+    },
+    "cross_family": {
+      "pairs": 50,
+      "median_retention": 0.9495448190834737
+    }
+  },
+  "rows": [
+    {
+      "donor": "qwen3-0.6b",
+      "recipient": "llama3.2-3b",
+      "donor_layer": 24,
+      "recipient_layer": 11,
+      "n_test": 1637,
+      "anchors_send": 4031,
+      "anchors_recv": 8619,
+      "self_acc": 0.8808796579108125,
+      "hub_acc": {
+        "500": 0.7165546731826512,
+        "1000": 0.7568723274282224,
+        "2500": 0.7825290164935859,
+        "all": 0.7770311545510079
+      }
+    },
+    {
+      "donor": "gemma3-1b",
+      "recipient": "llama3.2-3b",
+      "donor_layer": 25,
+      "recipient_layer": 11,
+      "n_test": 2000,
+      "anchors_send": 5155,
+      "anchors_recv": 8619,
+      "self_acc": 0.8795,
+      "hub_acc": {
+        "500": 0.6625,
+        "1000": 0.7085,
+        "2500": 0.7315,
+        "all": 0.7585
+      }
+    },
+    {
+      "donor": "qwen2.5-7b",
+      "recipient": "llama3.2-3b",
+      "donor_layer": 20,
+      "recipient_layer": 11,
+      "n_test": 2000,
+      "anchors_send": 6453,
+      "anchors_recv": 8619,
+      "self_acc": 0.8435,
+      "hub_acc": {
+        "500": 0.676,
+        "1000": 0.741,
+        "2500": 0.772,
+        "all": 0.791
+      }
+    },
+    {
+      "donor": "mistral-7b",
+      "recipient": "llama3.2-3b",
+      "donor_layer": 20,
+      "recipient_layer": 11,
+      "n_test": 2000,
+      "anchors_send": 7489,
+      "anchors_recv": 8619,
+      "self_acc": 0.849,
+      "hub_acc": {
+        "500": 0.6555,
+        "1000": 0.7135,
+        "2500": 0.7755,
+        "all": 0.803
+      }
+    },
+    {
+      "donor": "gemma2-9b",
+      "recipient": "llama3.2-3b",
+      "donor_layer": 21,
+      "recipient_layer": 11,
+      "n_test": 2000,
+      "anchors_send": 7613,
+      "anchors_recv": 8619,
+      "self_acc": 0.847,
+      "hub_acc": {
+        "500": 0.7125,
+        "1000": 0.7755,
+        "2500": 0.818,
+        "all": 0.8335
+      }
+    },
+    {
+      "donor": "llama3.1-8b",
+      "recipient": "llama3.2-3b",
+      "donor_layer": 17,
+      "recipient_layer": 11,
+      "n_test": 2000,
+      "anchors_send": 7841,
+      "anchors_recv": 8619,
+      "self_acc": 0.852,
+      "hub_acc": {
+        "500": 0.789,
+        "1000": 0.8465,
+        "2500": 0.878,
+        "all": 0.88
+      }
+    },
+    {
+      "donor": "olmo2-7b",
+      "recipient": "llama3.2-3b",
+      "donor_layer": 26,
+      "recipient_layer": 11,
+      "n_test": 2000,
+      "anchors_send": 7016,
+      "anchors_recv": 8619,
+      "self_acc": 0.8505,
+      "hub_acc": {
+        "500": 0.65,
+        "1000": 0.7075,
+        "2500": 0.7665,
+        "all": 0.7945
+      }
+    },
+    {
+      "donor": "llama3.2-3b",
+      "recipient": "qwen3-0.6b",
+      "donor_layer": 22,
+      "recipient_layer": 13,
+      "n_test": 1627,
+      "anchors_send": 8619,
+      "anchors_recv": 4031,
+      "self_acc": 0.7455439459127228,
+      "hub_acc": {
+        "500": 0.6355255070682237,
+        "1000": 0.7295636140135218,
+        "2500": 0.7750460971112477,
+        "all": 0.7996312231100184
+      }
+    },
+    {
+      "donor": "gemma3-1b",
+      "recipient": "qwen3-0.6b",
+      "donor_layer": 25,
+      "recipient_layer": 13,
+      "n_test": 1511,
+      "anchors_send": 5155,
+      "anchors_recv": 4031,
+      "self_acc": 0.7637326273990734,
+      "hub_acc": {
+        "500": 0.5929847782925215,
+        "1000": 0.6935804103242885,
+        "2500": 0.7392455327597618,
+        "all": 0.7650562541363336
+      }
+    },
+    {
+      "donor": "qwen2.5-7b",
+      "recipient": "qwen3-0.6b",
+      "donor_layer": 20,
+      "recipient_layer": 13,
+      "n_test": 1544,
+      "anchors_send": 6453,
+      "anchors_recv": 4031,
+      "self_acc": 0.7538860103626943,
+      "hub_acc": {
+        "500": 0.5926165803108808,
+        "1000": 0.7053108808290155,
+        "2500": 0.7512953367875648,
+        "all": 0.7661917098445595
+      }
+    },
+    {
+      "donor": "mistral-7b",
+      "recipient": "qwen3-0.6b",
+      "donor_layer": 20,
+      "recipient_layer": 13,
+      "n_test": 1610,
+      "anchors_send": 7489,
+      "anchors_recv": 4031,
+      "self_acc": 0.7484472049689441,
+      "hub_acc": {
+        "500": 0.5857142857142857,
+        "1000": 0.6807453416149069,
+        "2500": 0.7472049689440994,
+        "all": 0.7677018633540372
+      }
+    },
+    {
+      "donor": "gemma2-9b",
+      "recipient": "qwen3-0.6b",
+      "donor_layer": 21,
+      "recipient_layer": 13,
+      "n_test": 1635,
+      "anchors_send": 7613,
+      "anchors_recv": 4031,
+      "self_acc": 0.7565749235474006,
+      "hub_acc": {
+        "500": 0.6691131498470948,
+        "1000": 0.7467889908256881,
+        "2500": 0.7785932721712538,
+        "all": 0.7920489296636085
+      }
+    },
+    {
+      "donor": "llama3.1-8b",
+      "recipient": "qwen3-0.6b",
+      "donor_layer": 17,
+      "recipient_layer": 13,
+      "n_test": 1611,
+      "anchors_send": 7841,
+      "anchors_recv": 4031,
+      "self_acc": 0.7560521415270018,
+      "hub_acc": {
+        "500": 0.6728739913097455,
+        "1000": 0.7430167597765364,
+        "2500": 0.7914338919925512,
+        "all": 0.8001241464928616
+      }
+    },
+    {
+      "donor": "olmo2-7b",
+      "recipient": "qwen3-0.6b",
+      "donor_layer": 26,
+      "recipient_layer": 13,
+      "n_test": 1558,
+      "anchors_send": 7016,
+      "anchors_recv": 4031,
+      "self_acc": 0.7605905006418485,
+      "hub_acc": {
+        "500": 0.6206675224646984,
+        "1000": 0.730423620025674,
+        "2500": 0.7952503209242618,
+        "all": 0.8164313222079589
+      }
+    },
+    {
+      "donor": "llama3.2-3b",
+      "recipient": "gemma3-1b",
+      "donor_layer": 22,
+      "recipient_layer": 12,
+      "n_test": 2000,
+      "anchors_send": 8619,
+      "anchors_recv": 5155,
+      "self_acc": 0.7855,
+      "hub_acc": {
+        "500": 0.635,
+        "1000": 0.686,
+        "2500": 0.7505,
+        "all": 0.774
+      }
+    },
+    {
+      "donor": "qwen3-0.6b",
+      "recipient": "gemma3-1b",
+      "donor_layer": 24,
+      "recipient_layer": 12,
+      "n_test": 1520,
+      "anchors_send": 4031,
+      "anchors_recv": 5155,
+      "self_acc": 0.8118421052631579,
+      "hub_acc": {
+        "500": 0.6684210526315789,
+        "1000": 0.7302631578947368,
+        "2500": 0.7585526315789474,
+        "all": 0.7756578947368421
+      }
+    },
+    {
+      "donor": "qwen2.5-7b",
+      "recipient": "gemma3-1b",
+      "donor_layer": 20,
+      "recipient_layer": 12,
+      "n_test": 1983,
+      "anchors_send": 6453,
+      "anchors_recv": 5155,
+      "self_acc": 0.7826525466464952,
+      "hub_acc": {
+        "500": 0.5779122541603631,
+        "1000": 0.659606656580938,
+        "2500": 0.7130610186585981,
+        "all": 0.7357539082198689
+      }
+    },
+    {
+      "donor": "mistral-7b",
+      "recipient": "gemma3-1b",
+      "donor_layer": 20,
+      "recipient_layer": 12,
+      "n_test": 2000,
+      "anchors_send": 7489,
+      "anchors_recv": 5155,
+      "self_acc": 0.7745,
+      "hub_acc": {
+        "500": 0.5765,
+        "1000": 0.669,
+        "2500": 0.7385,
+        "all": 0.7685
+      }
+    },
+    {
+      "donor": "gemma2-9b",
+      "recipient": "gemma3-1b",
+      "donor_layer": 21,
+      "recipient_layer": 12,
+      "n_test": 2000,
+      "anchors_send": 7613,
+      "anchors_recv": 5155,
+      "self_acc": 0.772,
+      "hub_acc": {
+        "500": 0.6255,
+        "1000": 0.691,
+        "2500": 0.733,
+        "all": 0.7585
+      }
+    },
+    {
+      "donor": "llama3.1-8b",
+      "recipient": "gemma3-1b",
+      "donor_layer": 17,
+      "recipient_layer": 12,
+      "n_test": 2000,
+      "anchors_send": 7841,
+      "anchors_recv": 5155,
+      "self_acc": 0.769,
+      "hub_acc": {
+        "500": 0.629,
+        "1000": 0.7,
+        "2500": 0.756,
+        "all": 0.767
+      }
+    },
+    {
+      "donor": "olmo2-7b",
+      "recipient": "gemma3-1b",
+      "donor_layer": 26,
+      "recipient_layer": 12,
+      "n_test": 2000,
+      "anchors_send": 7016,
+      "anchors_recv": 5155,
+      "self_acc": 0.7865,
+      "hub_acc": {
+        "500": 0.633,
+        "1000": 0.698,
+        "2500": 0.772,
+        "all": 0.803
+      }
+    },
+    {
+      "donor": "llama3.2-3b",
+      "recipient": "qwen2.5-7b",
+      "donor_layer": 22,
+      "recipient_layer": 12,
+      "n_test": 2000,
+      "anchors_send": 8619,
+      "anchors_recv": 6453,
+      "self_acc": 0.864,
+      "hub_acc": {
+        "500": 0.5695,
+        "1000": 0.6625,
+        "2500": 0.747,
+        "all": 0.7965
+      }
+    },
+    {
+      "donor": "qwen3-0.6b",
+      "recipient": "qwen2.5-7b",
+      "donor_layer": 24,
+      "recipient_layer": 12,
+      "n_test": 1554,
+      "anchors_send": 4031,
+      "anchors_recv": 6453,
+      "self_acc": 0.8983268983268984,
+      "hub_acc": {
+        "500": 0.6512226512226512,
+        "1000": 0.7323037323037324,
+        "2500": 0.7824967824967825,
+        "all": 0.796010296010296
+      }
+    },
+    {
+      "donor": "gemma3-1b",
+      "recipient": "qwen2.5-7b",
+      "donor_layer": 25,
+      "recipient_layer": 12,
+      "n_test": 1984,
+      "anchors_send": 5155,
+      "anchors_recv": 6453,
+      "self_acc": 0.8971774193548387,
+      "hub_acc": {
+        "500": 0.5821572580645161,
+        "1000": 0.6421370967741935,
+        "2500": 0.6985887096774194,
+        "all": 0.7515120967741935
+      }
+    },
+    {
+      "donor": "mistral-7b",
+      "recipient": "qwen2.5-7b",
+      "donor_layer": 20,
+      "recipient_layer": 12,
+      "n_test": 2000,
+      "anchors_send": 7489,
+      "anchors_recv": 6453,
+      "self_acc": 0.85,
+      "hub_acc": {
+        "500": 0.537,
+        "1000": 0.6245,
+        "2500": 0.738,
+        "all": 0.8015
+      }
+    },
+    {
+      "donor": "gemma2-9b",
+      "recipient": "qwen2.5-7b",
+      "donor_layer": 21,
+      "recipient_layer": 12,
+      "n_test": 2000,
+      "anchors_send": 7613,
+      "anchors_recv": 6453,
+      "self_acc": 0.848,
+      "hub_acc": {
+        "500": 0.5865,
+        "1000": 0.6775,
+        "2500": 0.767,
+        "all": 0.8105
+      }
+    },
+    {
+      "donor": "llama3.1-8b",
+      "recipient": "qwen2.5-7b",
+      "donor_layer": 17,
+      "recipient_layer": 12,
+      "n_test": 2000,
+      "anchors_send": 7841,
+      "anchors_recv": 6453,
+      "self_acc": 0.8505,
+      "hub_acc": {
+        "500": 0.5795,
+        "1000": 0.678,
+        "2500": 0.7675,
+        "all": 0.8155
+      }
+    },
+    {
+      "donor": "olmo2-7b",
+      "recipient": "qwen2.5-7b",
+      "donor_layer": 26,
+      "recipient_layer": 12,
+      "n_test": 2000,
+      "anchors_send": 7016,
+      "anchors_recv": 6453,
+      "self_acc": 0.8615,
+      "hub_acc": {
+        "500": 0.5745,
+        "1000": 0.656,
+        "2500": 0.7525,
+        "all": 0.814
+      }
+    },
+    {
+      "donor": "llama3.2-3b",
+      "recipient": "mistral-7b",
+      "donor_layer": 22,
+      "recipient_layer": 13,
+      "n_test": 2000,
+      "anchors_send": 8619,
+      "anchors_recv": 7489,
+      "self_acc": 0.835,
+      "hub_acc": {
+        "500": 0.5745,
+        "1000": 0.6885,
+        "2500": 0.762,
+        "all": 0.7995
+      }
+    },
+    {
+      "donor": "qwen3-0.6b",
+      "recipient": "mistral-7b",
+      "donor_layer": 24,
+      "recipient_layer": 13,
+      "n_test": 1616,
+      "anchors_send": 4031,
+      "anchors_recv": 7489,
+      "self_acc": 0.879950495049505,
+      "hub_acc": {
+        "500": 0.6763613861386139,
+        "1000": 0.7475247524752475,
+        "2500": 0.7846534653465347,
+        "all": 0.7902227722772277
+      }
+    },
+    {
+      "donor": "gemma3-1b",
+      "recipient": "mistral-7b",
+      "donor_layer": 25,
+      "recipient_layer": 13,
+      "n_test": 2000,
+      "anchors_send": 5155,
+      "anchors_recv": 7489,
+      "self_acc": 0.873,
+      "hub_acc": {
+        "500": 0.581,
+        "1000": 0.6725,
+        "2500": 0.7245,
+        "all": 0.7615
+      }
+    },
+    {
+      "donor": "qwen2.5-7b",
+      "recipient": "mistral-7b",
+      "donor_layer": 20,
+      "recipient_layer": 13,
+      "n_test": 2000,
+      "anchors_send": 6453,
+      "anchors_recv": 7489,
+      "self_acc": 0.841,
+      "hub_acc": {
+        "500": 0.612,
+        "1000": 0.696,
+        "2500": 0.787,
+        "all": 0.817
+      }
+    },
+    {
+      "donor": "gemma2-9b",
+      "recipient": "mistral-7b",
+      "donor_layer": 21,
+      "recipient_layer": 13,
+      "n_test": 2000,
+      "anchors_send": 7613,
+      "anchors_recv": 7489,
+      "self_acc": 0.8265,
+      "hub_acc": {
+        "500": 0.595,
+        "1000": 0.6955,
+        "2500": 0.781,
+        "all": 0.829
+      }
+    },
+    {
+      "donor": "llama3.1-8b",
+      "recipient": "mistral-7b",
+      "donor_layer": 17,
+      "recipient_layer": 13,
+      "n_test": 2000,
+      "anchors_send": 7841,
+      "anchors_recv": 7489,
+      "self_acc": 0.8205,
+      "hub_acc": {
+        "500": 0.572,
+        "1000": 0.712,
+        "2500": 0.788,
+        "all": 0.825
+      }
+    },
+    {
+      "donor": "olmo2-7b",
+      "recipient": "mistral-7b",
+      "donor_layer": 26,
+      "recipient_layer": 13,
+      "n_test": 2000,
+      "anchors_send": 7016,
+      "anchors_recv": 7489,
+      "self_acc": 0.8345,
+      "hub_acc": {
+        "500": 0.5455,
+        "1000": 0.6535,
+        "2500": 0.7335,
+        "all": 0.7825
+      }
+    },
+    {
+      "donor": "llama3.2-3b",
+      "recipient": "gemma2-9b",
+      "donor_layer": 22,
+      "recipient_layer": 14,
+      "n_test": 2000,
+      "anchors_send": 8619,
+      "anchors_recv": 7613,
+      "self_acc": 0.892,
+      "hub_acc": {
+        "500": 0.579,
+        "1000": 0.676,
+        "2500": 0.7585,
+        "all": 0.8125
+      }
+    },
+    {
+      "donor": "qwen3-0.6b",
+      "recipient": "gemma2-9b",
+      "donor_layer": 24,
+      "recipient_layer": 14,
+      "n_test": 1641,
+      "anchors_send": 4031,
+      "anchors_recv": 7613,
+      "self_acc": 0.9250457038391224,
+      "hub_acc": {
+        "500": 0.6812918951858623,
+        "1000": 0.7397928092626447,
+        "2500": 0.7952468007312614,
+        "all": 0.8074344911639244
+      }
+    },
+    {
+      "donor": "gemma3-1b",
+      "recipient": "gemma2-9b",
+      "donor_layer": 25,
+      "recipient_layer": 14,
+      "n_test": 2000,
+      "anchors_send": 5155,
+      "anchors_recv": 7613,
+      "self_acc": 0.923,
+      "hub_acc": {
+        "500": 0.5975,
+        "1000": 0.6755,
+        "2500": 0.7255,
+        "all": 0.768
+      }
+    },
+    {
+      "donor": "qwen2.5-7b",
+      "recipient": "gemma2-9b",
+      "donor_layer": 20,
+      "recipient_layer": 14,
+      "n_test": 2000,
+      "anchors_send": 6453,
+      "anchors_recv": 7613,
+      "self_acc": 0.896,
+      "hub_acc": {
+        "500": 0.581,
+        "1000": 0.691,
+        "2500": 0.798,
+        "all": 0.8225
+      }
+    },
+    {
+      "donor": "mistral-7b",
+      "recipient": "gemma2-9b",
+      "donor_layer": 20,
+      "recipient_layer": 14,
+      "n_test": 2000,
+      "anchors_send": 7489,
+      "anchors_recv": 7613,
+      "self_acc": 0.8985,
+      "hub_acc": {
+        "500": 0.536,
+        "1000": 0.6585,
+        "2500": 0.752,
+        "all": 0.826
+      }
+    },
+    {
+      "donor": "llama3.1-8b",
+      "recipient": "gemma2-9b",
+      "donor_layer": 17,
+      "recipient_layer": 14,
+      "n_test": 2000,
+      "anchors_send": 7841,
+      "anchors_recv": 7613,
+      "self_acc": 0.882,
+      "hub_acc": {
+        "500": 0.5745,
+        "1000": 0.7195,
+        "2500": 0.8065,
+        "all": 0.8575
+      }
+    },
+    {
+      "donor": "olmo2-7b",
+      "recipient": "gemma2-9b",
+      "donor_layer": 26,
+      "recipient_layer": 14,
+      "n_test": 2000,
+      "anchors_send": 7016,
+      "anchors_recv": 7613,
+      "self_acc": 0.9015,
+      "hub_acc": {
+        "500": 0.561,
+        "1000": 0.6685,
+        "2500": 0.7575,
+        "all": 0.8235
+      }
+    },
+    {
+      "donor": "llama3.2-3b",
+      "recipient": "llama3.1-8b",
+      "donor_layer": 22,
+      "recipient_layer": 10,
+      "n_test": 2000,
+      "anchors_send": 8619,
+      "anchors_recv": 7841,
+      "self_acc": 0.875,
+      "hub_acc": {
+        "500": 0.5855,
+        "1000": 0.719,
+        "2500": 0.795,
+        "all": 0.832
+      }
+    },
+    {
+      "donor": "qwen3-0.6b",
+      "recipient": "llama3.1-8b",
+      "donor_layer": 24,
+      "recipient_layer": 10,
+      "n_test": 1617,
+      "anchors_send": 4031,
+      "anchors_recv": 7841,
+      "self_acc": 0.9047619047619048,
+      "hub_acc": {
+        "500": 0.6808905380333952,
+        "1000": 0.7569573283858998,
+        "2500": 0.779839208410637,
+        "all": 0.7866419294990723
+      }
+    },
+    {
+      "donor": "gemma3-1b",
+      "recipient": "llama3.1-8b",
+      "donor_layer": 25,
+      "recipient_layer": 10,
+      "n_test": 2000,
+      "anchors_send": 5155,
+      "anchors_recv": 7841,
+      "self_acc": 0.8935,
+      "hub_acc": {
+        "500": 0.602,
+        "1000": 0.676,
+        "2500": 0.7375,
+        "all": 0.768
+      }
+    },
+    {
+      "donor": "qwen2.5-7b",
+      "recipient": "llama3.1-8b",
+      "donor_layer": 20,
+      "recipient_layer": 10,
+      "n_test": 2000,
+      "anchors_send": 6453,
+      "anchors_recv": 7841,
+      "self_acc": 0.8715,
+      "hub_acc": {
+        "500": 0.579,
+        "1000": 0.6955,
+        "2500": 0.7755,
+        "all": 0.8065
+      }
+    },
+    {
+      "donor": "mistral-7b",
+      "recipient": "llama3.1-8b",
+      "donor_layer": 20,
+      "recipient_layer": 10,
+      "n_test": 2000,
+      "anchors_send": 7489,
+      "anchors_recv": 7841,
+      "self_acc": 0.846,
+      "hub_acc": {
+        "500": 0.5325,
+        "1000": 0.656,
+        "2500": 0.745,
+        "all": 0.782
+      }
+    },
+    {
+      "donor": "gemma2-9b",
+      "recipient": "llama3.1-8b",
+      "donor_layer": 21,
+      "recipient_layer": 10,
+      "n_test": 2000,
+      "anchors_send": 7613,
+      "anchors_recv": 7841,
+      "self_acc": 0.856,
+      "hub_acc": {
+        "500": 0.5875,
+        "1000": 0.7155,
+        "2500": 0.779,
+        "all": 0.816
+      }
+    },
+    {
+      "donor": "olmo2-7b",
+      "recipient": "llama3.1-8b",
+      "donor_layer": 26,
+      "recipient_layer": 10,
+      "n_test": 2000,
+      "anchors_send": 7016,
+      "anchors_recv": 7841,
+      "self_acc": 0.863,
+      "hub_acc": {
+        "500": 0.5545,
+        "1000": 0.667,
+        "2500": 0.747,
+        "all": 0.7875
+      }
+    },
+    {
+      "donor": "llama3.2-3b",
+      "recipient": "olmo2-7b",
+      "donor_layer": 22,
+      "recipient_layer": 12,
+      "n_test": 2000,
+      "anchors_send": 8619,
+      "anchors_recv": 7016,
+      "self_acc": 0.824,
+      "hub_acc": {
+        "500": 0.557,
+        "1000": 0.672,
+        "2500": 0.7575,
+        "all": 0.805
+      }
+    },
+    {
+      "donor": "qwen3-0.6b",
+      "recipient": "olmo2-7b",
+      "donor_layer": 24,
+      "recipient_layer": 12,
+      "n_test": 1565,
+      "anchors_send": 4031,
+      "anchors_recv": 7016,
+      "self_acc": 0.8696485623003195,
+      "hub_acc": {
+        "500": 0.6523961661341853,
+        "1000": 0.7297124600638978,
+        "2500": 0.7731629392971247,
+        "all": 0.7865814696485623
+      }
+    },
+    {
+      "donor": "gemma3-1b",
+      "recipient": "olmo2-7b",
+      "donor_layer": 25,
+      "recipient_layer": 12,
+      "n_test": 2000,
+      "anchors_send": 5155,
+      "anchors_recv": 7016,
+      "self_acc": 0.8625,
+      "hub_acc": {
+        "500": 0.5705,
+        "1000": 0.662,
+        "2500": 0.7245,
+        "all": 0.775
+      }
+    },
+    {
+      "donor": "qwen2.5-7b",
+      "recipient": "olmo2-7b",
+      "donor_layer": 20,
+      "recipient_layer": 12,
+      "n_test": 2000,
+      "anchors_send": 6453,
+      "anchors_recv": 7016,
+      "self_acc": 0.83,
+      "hub_acc": {
+        "500": 0.538,
+        "1000": 0.6565,
+        "2500": 0.753,
+        "all": 0.798
+      }
+    },
+    {
+      "donor": "mistral-7b",
+      "recipient": "olmo2-7b",
+      "donor_layer": 20,
+      "recipient_layer": 12,
+      "n_test": 2000,
+      "anchors_send": 7489,
+      "anchors_recv": 7016,
+      "self_acc": 0.8175,
+      "hub_acc": {
+        "500": 0.546,
+        "1000": 0.6425,
+        "2500": 0.749,
+        "all": 0.798
+      }
+    },
+    {
+      "donor": "gemma2-9b",
+      "recipient": "olmo2-7b",
+      "donor_layer": 21,
+      "recipient_layer": 12,
+      "n_test": 2000,
+      "anchors_send": 7613,
+      "anchors_recv": 7016,
+      "self_acc": 0.8145,
+      "hub_acc": {
+        "500": 0.559,
+        "1000": 0.675,
+        "2500": 0.7575,
+        "all": 0.813
+      }
+    },
+    {
+      "donor": "llama3.1-8b",
+      "recipient": "olmo2-7b",
+      "donor_layer": 17,
+      "recipient_layer": 12,
+      "n_test": 2000,
+      "anchors_send": 7841,
+      "anchors_recv": 7016,
+      "self_acc": 0.809,
+      "hub_acc": {
+        "500": 0.5715,
+        "1000": 0.686,
+        "2500": 0.779,
+        "all": 0.819
+      }
+    }
+  ]
+}

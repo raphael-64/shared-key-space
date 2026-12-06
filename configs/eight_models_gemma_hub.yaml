@@ -1,0 +1,20 @@
+# The same eight models with Gemma-3-1B as the hub, for comparison. E4 only.
+# Facts: `sks build-facts --shots 3 --out data/facts_fs3.jsonl` (3 solved examples per prompt).
+write: repeat
+# Order matters: models join the hub in this order.
+models: [gemma3-1b, qwen3-0.6b, llama3.2-3b, qwen2.5-7b, mistral-7b, gemma2-9b, llama3.1-8b, olmo2-7b]
+hub: gemma3-1b
+facts: data/facts_fs3.jsonl
+keys_dir: artifacts/keys_fs3
+e2_out: results/e2/three_models.json   # the hub's own send layer comes from E2
+e4_out: results/e4/eight_models_gemma_hub.json
+
+e2_layer_grid: all
+anchor_counts: [500, 1000, 2500]   # plus every shared anchor
+n_val: 500
+n_test: 2000
+min_train: 200
+batch_size: 256
+seed: 0
+
+max_drop_points: 3

@@ -1,0 +1,29 @@
+# End-to-end smoke test on three small ungated models. Checks the plumbing, not the science.
+# Facts: `sks build-facts --shots 3 --out data/facts_fs3.jsonl` (3 solved examples per prompt).
+write: repeat        # the key is written at every token of the base subject
+models: [qwen3-0.6b, smollm2-360m, qwen2.5-0.5b]
+hub: qwen3-0.6b
+facts: data/facts_fs3.jsonl
+keys_dir: artifacts/keys_smoke
+out: artifacts/smoke/e1.json
+e2_out: artifacts/smoke/e2.json
+e4_out: artifacts/smoke/e4.json
+ci_out: artifacts/smoke/ci.json
+ceiling_out: artifacts/smoke/ceiling.json
+ci_hubs:
+  qwen3-0.6b: artifacts/smoke/e4.json
+
+max_facts: 8000      # only extract keys for a random subset of the fact set
+layer_grid: 5
+e2_layer_grid: 6
+anchor_counts: [100, 200]
+n_val: 150
+n_test: 300
+min_train: 50
+batch_size: 32
+seed: 0
+ci_reps: 300
+
+gate: {reference: 0.73, tolerance: 0.10}
+gate_2: 0.95
+max_drop_points: 3

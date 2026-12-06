@@ -1,0 +1,34 @@
+# Eight models through one hub. Commands, in order:
+#   e4       grow the hub one model at a time (needs E2's results from three_models.yaml)
+#   e1       direct maps for all 56 ordered pairs, with E1's per-pair layer search
+#   ci       hub against direct on the same swaps, with bootstrap intervals
+#   ceiling  why a model's own key fails (does not use the hub or `write`)
+# Facts: `sks build-facts --shots 3 --out data/facts_fs3.jsonl` (3 solved examples per prompt).
+write: repeat        # the key is written at every token of the base subject
+# Order matters: models join the hub in this order.
+models: [llama3.2-3b, qwen3-0.6b, gemma3-1b, qwen2.5-7b, mistral-7b, gemma2-9b, llama3.1-8b, olmo2-7b]
+hub: llama3.2-3b     # the hub E2 chose on validation
+facts: data/facts_fs3.jsonl
+keys_dir: artifacts/keys_fs3
+e2_out: results/e2/three_models.json   # the hub's own send layer comes from E2
+e4_out: results/e4/eight_models.json
+out: results/e1/eight_models.json
+ci_out: results/ci/eight_models.json
+ceiling_out: results/ceiling/eight_models.json
+ci_hubs:             # hubs with E4 results to compare against direct maps
+  llama3.2-3b: results/e4/eight_models.json
+  gemma3-1b: results/e4/eight_models_gemma_hub.json
+
+layer_grid: 14
+e2_layer_grid: all
+anchor_counts: [500, 1000, 2500]   # plus every shared anchor
+n_val: 500
+n_test: 2000
+min_train: 200
+batch_size: 256
+seed: 0
+ci_reps: 2000
+
+gate: {reference: 0.73, tolerance: 0.10}
+# Median retention may drop at most this many points from 3 models to all of them.
+max_drop_points: 3

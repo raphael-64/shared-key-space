@@ -1,0 +1,434 @@
+<title>Shared Sphere Clip</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Layout: one 16:9 canvas. A shared sphere in the centre, the models as smaller spheres around it,
+     each holding the same constellation of known facts at its own orientation. Transport and notes below. */
+  :root {
+    color-scheme: light;
+    --paper: #eef1ef;     /* the stage */
+    --desk: #dde3e0;      /* page behind the stage */
+    --ink: #0f1a1c;       /* text, constellations */
+    --hair: #b4c0bd;      /* sphere outlines, spokes */
+    --quiet: #5f706e;     /* labels */
+    --speak: #d4521c;     /* a thought on its way into the shared sphere */
+    --listen: #0d7a80;    /* a thought on its way out to a model */
+    --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  }
+  body { background: var(--desk); color: var(--ink); font-family: var(--sans); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding-block: 24px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 16px; }
+  .stage { width: 100%; aspect-ratio: 16 / 9; max-width: 100%; display: block; background: var(--paper); cursor: pointer; }
+  .transport { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  .btn { font: inherit; font-size: 0.95rem; color: var(--ink); background: var(--paper); border: 1px solid var(--quiet); border-radius: 4px; padding: 6px 14px; cursor: pointer; }
+  .btn:focus-visible, .scrub:focus-visible { outline: 2px solid var(--speak); outline-offset: 2px; }
+  .scrub { flex: 1 1 200px; min-width: 0; accent-color: var(--ink); }
+  .clock { font-family: var(--mono); font-size: 0.85rem; color: var(--quiet); font-variant-numeric: tabular-nums; }
+  .notes { color: var(--quiet); font-size: 0.95rem; line-height: 1.55; max-width: 72ch; }
+  .notes h2 { margin: 14px 0 6px; font-size: 1rem; font-weight: 600; color: var(--ink); }
+  .notes ol { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 4px; }
+  .notes b { color: var(--ink); font-weight: 600; }
+</style>
+
+<div class="wrap">
+  <canvas class="stage" id="stage" width="1280" height="720" role="img" aria-label="Animated draft: a large shared sphere surrounded by eight smaller spheres, one per model, each holding the same constellation at a different orientation. A new point written on one model travels into the shared sphere and out to the matching place on every other model. Then a ninth model joins."></canvas>
+
+  <div class="transport">
+    <button class="btn" id="toggle" type="button">Pause</button>
+    <button class="btn" id="restart" type="button">Restart</button>
+    <button class="btn" id="record" type="button">Save video</button>
+    <input class="scrub" id="scrub" type="range" min="0" max="20" step="0.01" value="0" aria-label="Position in the clip">
+    <span class="clock" id="clock">0.0 / 20.0 s</span>
+  </div>
+
+  <div class="notes">
+    <p>A picture of the idea, not a plot of data. The numbers in the captions are from <code>results/</code>. Click the frame or use the controls to pause and scrub; Save video plays it once and downloads it.</p>
+    <h2>Shots</h2>
+    <ol>
+      <li><b>0–3.2 s.</b> Plato's Key, labelled as theirs: one rotation lines up two models.</li>
+      <li><b>3.4–7.4 s.</b> Their open question, labelled as theirs: lines join every pair (56 maps), then give way to one spoke per model (16).</li>
+      <li><b>7.6–11.5 s.</b> Result 1 of 3: a state sent from one model reaches the other seven through the shared space, at 99.9% of direct-map accuracy.</li>
+      <li><b>11.6–14.5 s.</b> Result 2 of 3: each model needs two maps, sending from a later layer than it receives at.</li>
+      <li><b>14.7–18.4 s.</b> Result 3 of 3: a model is added by fitting its own maps only; growing from 3 to 8 models costs 1.8 points.</li>
+      <li><b>18.5–20 s.</b> Name, their question, our answer.</li>
+    </ol>
+  </div>
+</div>
+
+<script>
+  const T = 20, W = 1280, H = 720;
+  const $ = (id) => document.getElementById(id);
+  const clamp = (x) => Math.max(0, Math.min(1, x));
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const ease = (x) => x * x * (3 - 2 * x);
+  const lerp = (a, b, x) => a + (b - a) * x;
+  const fade = (t, inA, inB, outA, outB) => Math.min(ease(seg(t, inA, inB)), 1 - ease(seg(t, outA, outB)));
+  const PAPER = '#eef1ef', INK = '#0f1a1c', HAIR = '#b4c0bd', QUIET = '#5f706e', SPEAK = '#d4521c', LISTEN = '#0d7a80';
+  const SANS = '"IBM Plex Sans", "Helvetica Neue", Arial, sans-serif', MONO = '"IBM Plex Mono", ui-monospace, Menlo, monospace';
+
+  // Quaternions (w, x, y, z), enough to turn spheres smoothly.
+  const qAxis = (ax, ay, az, deg) => {
+    const n = Math.hypot(ax, ay, az), h = deg * Math.PI / 360, s = Math.sin(h) / n;
+    return [Math.cos(h), ax * s, ay * s, az * s];
+  };
+  const qMul = (a, b) => [
+    a[0] * b[0] - a[1] * b[1] - a[2] * b[2] - a[3] * b[3],
+    a[0] * b[1] + a[1] * b[0] + a[2] * b[3] - a[3] * b[2],
+    a[0] * b[2] - a[1] * b[3] + a[2] * b[0] + a[3] * b[1],
+    a[0] * b[3] + a[1] * b[2] - a[2] * b[1] + a[3] * b[0],
+  ];
+  const qRot = (q, v) => {
+    const [w, x, y, z] = q, [vx, vy, vz] = v;
+    const tx = 2 * (y * vz - z * vy), ty = 2 * (z * vx - x * vz), tz = 2 * (x * vy - y * vx);
+    return [vx + w * tx + (y * tz - z * ty), vy + w * ty + (z * tx - x * tz), vz + w * tz + (x * ty - y * tx)];
+  };
+  const qSlerp = (a, b, x) => {
+    let d = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3];
+    if (d < 0) { b = b.map((c) => -c); d = -d; }
+    if (d > 0.9995) return a.map((c, i) => lerp(c, b[i], x));
+    const th = Math.acos(d), s = Math.sin(th), wa = Math.sin((1 - x) * th) / s, wb = Math.sin(x * th) / s;
+    return a.map((c, i) => wa * c + wb * b[i]);
+  };
+  const ID = [1, 0, 0, 0];
+  const onSphere = (lon, lat) => {
+    const a = lon * Math.PI / 180, b = lat * Math.PI / 180;
+    return [Math.cos(b) * Math.sin(a), Math.sin(b), Math.cos(b) * Math.cos(a)];
+  };
+  const arcPoint = (a, b, x) => {
+    const d = clamp(a[0] * b[0] + a[1] * b[1] + a[2] * b[2]), th = Math.acos(d), s = Math.sin(th) || 1;
+    const wa = Math.sin((1 - x) * th) / s, wb = Math.sin(x * th) / s;
+    return [wa * a[0] + wb * b[0], wa * a[1] + wb * b[1], wa * a[2] + wb * b[2]];
+  };
+
+  // The constellation every model shares: the facts they all know. Then three new thoughts.
+  const STARS = [[-58, 20], [-30, 47], [0, 28], [25, 52], [54, 16], [30, -24], [-14, -40]].map(([a, b]) => onSphere(a, b));
+  const THOUGHTS = [onSphere(-30, -4), onSphere(14, 8), onSphere(44, -46)];
+
+  const C = { x: 640, y: 312, r: 138 };
+  const NAMES = ['LLAMA-3.2', 'QWEN3', 'GEMMA-3', 'MISTRAL', 'LLAMA-3.1', 'QWEN2.5', 'GEMMA-2', 'OLMO-2', 'NEW MODEL'];
+  const TURNS = [[1, 0.3, 0.2, 62], [0.2, 1, 0.4, -74], [0.6, -0.5, 1, 118], [-0.4, 1, 0.1, 48], [1, 1, 0.2, -96],
+                 [0.1, 0.4, 1, 160], [-1, 0.5, 0.3, 70], [0.3, -1, 0.6, -52], [0.7, 0.6, -0.4, 104]];
+  const MODELS = NAMES.map((name, i) => {
+    const a = (-90 + i * 40) * Math.PI / 180;
+    return { name, i, x: C.x + 468 * Math.cos(a), y: C.y + 222 * Math.sin(a), r: 50, q: qAxis(...TURNS[i]), above: Math.sin(a) < -0.2 };
+  });
+  const NEW = 8;
+  // Who speaks, when, and which thought. The first is slow so the eye can follow it.
+  const SAYS = [
+    { from: 6, at: 7.6, k: 0, call: 1.0, travel: 1.0, pause: 0.25, out: 1.0 },
+    { from: 2, at: 10.3, k: 1, call: 0.4, travel: 0.7, pause: 0.1, out: 0.8 },
+  ];
+  // The header says whose idea is on screen. The shared space is the question Plato's Key ends on;
+  // what we add is the test of it and what the test showed.
+  const HEADERS = [
+    [0.2, 3.2, "PLATO'S KEY (HAZY RESEARCH)", QUIET, ''],
+    [3.4, 7.4, 'THEIR OPEN QUESTION', QUIET, ''],
+    [7.6, 11.5, 'TESTED ON 8 MODELS  1/3', SPEAK, ''],
+    [11.6, 14.5, 'TESTED ON 8 MODELS  2/3', SPEAK, ''],
+    [14.7, 18.4, 'TESTED ON 8 MODELS  3/3', SPEAK, ''],
+  ];
+  const PAIRS = [];
+  for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) PAIRS.push([i, j]);
+  const CORE = 0.5;                 // a model speaks from its core (a deep layer) and hears at its surface (a shallow one)
+  const SHOW = 0;                   // the model that carries the explanation
+  const JOIN = { appear: 14.7, fly: 15.2, done: 16.4, hear: 16.6 };
+
+  const canvas = $('stage'), ctx = canvas.getContext('2d');
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width = W * dpr; canvas.height = H * dpr;
+
+  let view = ID;
+  const project = (s, q, p, k = 1) => {
+    const v = qRot(view, qRot(q, p));
+    return { x: s.x + k * s.r * v[0], y: s.y - k * s.r * v[1], z: v[2] };
+  };
+
+  function sphere(s, q, alpha, strong) {
+    ctx.globalAlpha = alpha;
+    ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, 2 * Math.PI);
+    ctx.fillStyle = strong ? '#f7f9f8' : '#f3f5f4'; ctx.fill();
+    ctx.lineWidth = strong ? 1.6 : 1.1; ctx.strokeStyle = strong ? QUIET : HAIR; ctx.stroke();
+    for (const circle of [(a) => [Math.cos(a), 0, Math.sin(a)], (a) => [0, Math.cos(a), Math.sin(a)]]) {
+      for (const front of [false, true]) {
+        ctx.beginPath();
+        let pen = false;
+        for (let k = 0; k <= 72; k++) {
+          const p = project(s, q, circle(k * Math.PI / 36));
+          if ((p.z >= 0) === front) { pen ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); pen = true; } else pen = false;
+        }
+        ctx.globalAlpha = alpha * (front ? 0.55 : 0.2);
+        ctx.lineWidth = 0.9; ctx.strokeStyle = HAIR; ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function ring(x, y, r, color, alpha, width) {
+    if (alpha <= 0) return;
+    ctx.globalAlpha = alpha; ctx.strokeStyle = color; ctx.lineWidth = width || 1.5;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.stroke(); ctx.globalAlpha = 1;
+  }
+
+  function constellation(s, q, alpha, color, dashed) {
+    const scale = s.r / 50;
+    ctx.strokeStyle = color; ctx.fillStyle = color;
+    ctx.lineWidth = dashed ? 1.5 : Math.min(2.2, 1.2 + 0.25 * scale);
+    ctx.setLineDash(dashed ? [5, 5] : []);
+    for (let k = 0; k < STARS.length - 1; k++) {
+      ctx.beginPath();
+      let z = 0;
+      for (let j = 0; j <= 10; j++) {
+        const p = project(s, q, arcPoint(STARS[k], STARS[k + 1], j / 10));
+        z += p.z; j ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y);
+      }
+      ctx.globalAlpha = alpha * (z > 0 ? 0.9 : 0.25);
+      ctx.stroke();
+    }
+    ctx.setLineDash([]);
+    for (const star of STARS) {
+      const p = project(s, q, star);
+      ctx.globalAlpha = alpha * (p.z > 0 ? 1 : 0.3);
+      ctx.beginPath(); ctx.arc(p.x, p.y, Math.min(4.6, 2.1 + 0.7 * scale), 0, 2 * Math.PI); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function dot(x, y, r, color, alpha) {
+    if (alpha <= 0) return;
+    ctx.globalAlpha = alpha; ctx.fillStyle = color;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+  function text(str, x, y, font, color, alpha, align) {
+    if (alpha <= 0) return;
+    ctx.globalAlpha = alpha; ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align || 'left';
+    ctx.fillText(str, x, y); ctx.globalAlpha = 1;
+  }
+  // A line of text whose key words carry the speaking and hearing colours.
+  function line(parts, x, y, font, alpha) {
+    if (alpha <= 0) return;
+    ctx.font = font; ctx.textAlign = 'left'; ctx.globalAlpha = alpha;
+    for (const part of parts) {
+      const [str, color] = Array.isArray(part) ? part : [part, INK];
+      ctx.fillStyle = color; ctx.fillText(str, x, y);
+      x += ctx.measureText(str).width;
+    }
+    ctx.globalAlpha = 1;
+  }
+  // A stroke that runs from a to b, drawn up to `head` and fading from the tail, like a pulse on a wire.
+  function pulse(a, b, head, color, width) {
+    if (head <= 0) return;
+    const tail = clamp(head - 0.45), h = clamp(head);
+    const g = ctx.createLinearGradient(lerp(a.x, b.x, tail), lerp(a.y, b.y, tail), lerp(a.x, b.x, h), lerp(a.y, b.y, h));
+    g.addColorStop(0, color + '00'); g.addColorStop(1, color);
+    ctx.globalAlpha = head > 1 ? clamp(1 - (head - 1) * 3) : 1;
+    ctx.strokeStyle = g; ctx.lineWidth = width; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(lerp(a.x, b.x, tail), lerp(a.y, b.y, tail)); ctx.lineTo(lerp(a.x, b.x, h), lerp(a.y, b.y, h)); ctx.stroke();
+    ctx.globalAlpha = 1; ctx.lineCap = 'butt';
+  }
+
+  const CAPTIONS = [
+    [0.3, 3.0, ["One rotation maps a fact's hidden state from one model to another."]],
+    [3.5, 7.3, ['Could one map per model, into a shared space, replace one per pair?']],
+    [7.7, 11.4, ['Through the shared space: 99.9% of direct-map accuracy, all 56 routes.']],
+    [11.7, 14.5, ['Each model ', ['sends', SPEAK], ' from a later layer than it ', ['receives', LISTEN], ' at.']],
+    [14.8, 18.3, ['Growing from 3 models to 8 costs 1.8 points of accuracy.']],
+  ];
+
+  function draw(t) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
+    view = qAxis(0, 1, 0, 13 * Math.sin(2 * Math.PI * t / T));
+
+    const joined = ease(seg(t, JOIN.done, JOIN.done + 0.5));
+    const present = (m) => m.i === NEW ? ease(seg(t, JOIN.appear, JOIN.appear + 0.6)) : 1;
+    const explain = fade(t, 11.6, 12.2, 14.2, 14.6);       // the speak / hear anatomy is spelled out
+
+    // Spokes to the shared sphere.
+    const ends = (m) => {
+      const dx = C.x - m.x, dy = C.y - m.y, d = Math.hypot(dx, dy);
+      return [{ x: m.x + dx / d * (m.r + 5), y: m.y + dy / d * (m.r + 5) }, { x: C.x - dx / d * (C.r + 7), y: C.y - dy / d * (C.r + 7) }];
+    };
+    MODELS.forEach((m) => {
+      const a = m.i === NEW ? joined : ease(seg(t, 5.6 + m.i * 0.1, 6.5 + m.i * 0.1));
+      if (a <= 0) return;
+      const [p, q] = ends(m);
+      ctx.globalAlpha = 0.75; ctx.strokeStyle = QUIET; ctx.lineWidth = 1.1;
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(lerp(p.x, q.x, a), lerp(p.y, q.y, a)); ctx.stroke(); ctx.globalAlpha = 1;
+    });
+
+    // The pairwise way: a rotation for every pair of models. It gives way to the spokes.
+    const web = 1 - ease(seg(t, 5.3, 6.3));
+    if (t > 3.4 && web > 0) PAIRS.forEach(([i, j], k) => {
+      const grow = ease(seg(t, 3.6 + k * 0.045, 4.2 + k * 0.045));
+      if (grow <= 0) return;
+      const a = MODELS[i], b = MODELS[j];
+      ctx.globalAlpha = 0.55 * web; ctx.strokeStyle = QUIET; ctx.lineWidth = 0.9;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(lerp(a.x, b.x, grow), lerp(a.y, b.y, grow)); ctx.stroke(); ctx.globalAlpha = 1;
+    });
+
+    // How loudly each model is speaking or hearing right now.
+    const speaking = MODELS.map(() => 0), hearing = MODELS.map(() => 0);
+    SAYS.forEach((s) => {
+      speaking[s.from] = Math.max(speaking[s.from], fade(t, s.at, s.at + 0.25, s.at + s.call + s.travel, s.at + s.call + s.travel + 0.4));
+      const land = s.at + s.call + s.travel + s.pause + s.out;
+      MODELS.forEach((m) => {
+        if (m.i === s.from) return;
+        const at = m.i === NEW ? JOIN.hear + 1.0 + s.k * 0.25 : land;
+        hearing[m.i] = Math.max(hearing[m.i], fade(t, at - 0.1, at + 0.05, at + 0.5, at + 1.1));
+      });
+    });
+
+    // Model spheres: a surface that hears, a core that speaks, and the shared constellation.
+    MODELS.forEach((m) => {
+      const a = present(m);
+      if (a <= 0) return;
+      const shown = m.i === SHOW ? explain : 0;
+      sphere(m, m.q, a, false);
+      ring(m.x, m.y, m.r * CORE, speaking[m.i] > 0.02 || shown > 0 ? SPEAK : HAIR, a * Math.max(0.55, speaking[m.i], shown), 1 + 1.6 * Math.max(speaking[m.i], shown));
+      ring(m.x, m.y, m.r, LISTEN, a * Math.max(hearing[m.i], shown), 1 + 2 * Math.max(hearing[m.i], shown));
+      if (hearing[m.i] > 0) ring(m.x, m.y, m.r + 16 * (1 - hearing[m.i]), LISTEN, 0.5 * hearing[m.i], 1.2);
+      constellation(m, m.q, a * (m.i === NEW ? lerp(0.4, 1, joined) : 1), m.i === NEW && joined < 0.5 ? QUIET : INK, false);
+      text(m.name, m.x, m.above ? m.y - m.r - 14 : m.y + m.r + 24, `500 13px ${MONO}`, m.i === NEW ? SPEAK : QUIET, a, 'center');
+    });
+
+    // The shared sphere.
+    sphere(C, ID, 1, true);
+    constellation(C, ID, 1, INK, t < 2.4 || t > 19.0);
+    text('SHARED', C.x, C.y + C.r + 26, `500 13px ${MONO}`, QUIET, 1, 'center');
+
+    // A model's copy flying in and lining up: shot 1 (their result) and the new model joining.
+    for (const [m, a, b] of [[MODELS[1], 0.9, 3.0], [MODELS[NEW], JOIN.fly, JOIN.done]]) {
+      const x = seg(t, a, b);
+      if (x <= 0 || x >= 1) continue;
+      const e = ease(x), ghost = { x: lerp(m.x, C.x, e), y: lerp(m.y, C.y, e), r: lerp(m.r, C.r, e) };
+      const alpha = Math.min(1, 6 * x, 5 * (1 - x));
+      ring(ghost.x, ghost.y, ghost.r, QUIET, 0.5 * alpha, 1);
+      constellation(ghost, qSlerp(m.q, ID, e), alpha, QUIET, false);
+    }
+
+    // Thoughts: called out from one model's core, carried into the shared sphere, heard on every surface.
+    SAYS.forEach((s) => {
+      const src = MODELS[s.from], p0 = project(src, src.q, THOUGHTS[s.k], CORE), pc = project(C, ID, THOUGHTS[s.k]);
+      const t1 = s.at + s.call, t2 = t1 + s.travel, t3 = t2 + s.pause, t4 = t3 + s.out;
+      if (t < s.at) return;
+      // The call: rings leaving the speaker's core.
+      for (let k = 0; k < 3; k++) {
+        const x = seg(t, s.at + k * 0.28, s.at + k * 0.28 + s.call);
+        if (x > 0 && x < 1) ring(src.x, src.y, lerp(src.r * CORE, src.r * 1.55, x), SPEAK, 0.8 * (1 - x), 1.6);
+      }
+      dot(p0.x, p0.y, 5.4, SPEAK, ease(seg(t, s.at, s.at + 0.3)));
+      if (s.k === 0) text('SENDS', src.x, src.y - src.r - 16, `600 13px ${MONO}`, SPEAK, fade(t, s.at + 0.1, s.at + 0.5, t2, t2 + 0.4), 'center');
+      // Into the shared sphere.
+      const [a, b] = ends(src), inward = seg(t, t1, t2);
+      if (t >= t1 && t < t2 + 0.4) pulse(a, b, (t - t1) / s.travel, SPEAK, 3.2);
+      if (inward >= 1) {
+        dot(pc.x, pc.y, 6.5, INK, 1);
+        const x = seg(t, t2, t2 + 0.8);
+        if (x < 1) ring(C.x, C.y, C.r + 22 * x, SPEAK, 0.7 * (1 - x), 2);
+      }
+      // Out to everyone else.
+      MODELS.forEach((m) => {
+        if (m.i === s.from) return;
+        const start = m.i === NEW ? JOIN.hear + s.k * 0.25 : t3, dur = m.i === NEW ? 1.0 : s.out;
+        if (t < start || (m.i === NEW && joined <= 0)) return;
+        const [ma, mb] = ends(m), head = (t - start) / dur;
+        if (head < 1.4) pulse(mb, ma, head, LISTEN, 2.6);
+        if (head >= 1) {
+          const pm = project(m, m.q, THOUGHTS[s.k]);
+          dot(pm.x, pm.y, 4.8, LISTEN, pm.z > 0 ? 1 : 0.45);
+        }
+      });
+      if (s.k === 0) {
+        const hear = fade(t, t4 - 0.1, t4 + 0.3, t4 + 1.0, t4 + 1.4);
+        MODELS.forEach((m) => { if (m.i !== s.from && m.i !== NEW) text('RECEIVES', m.x, m.above ? m.y + m.r + 22 : m.y - m.r - 12, `600 12px ${MONO}`, LISTEN, hear, 'center'); });
+      }
+    });
+
+    // The anatomy, spelled out on one model: speaks from the core, hears at the surface.
+    if (explain > 0) {
+      const m = MODELS[SHOW], lx = m.x + m.r + 40;
+      ctx.globalAlpha = explain; ctx.lineWidth = 1.2;
+      ctx.strokeStyle = SPEAK; ctx.beginPath(); ctx.moveTo(m.x + m.r * CORE, m.y + 8); ctx.lineTo(lx, m.y + 8); ctx.stroke();
+      ctx.strokeStyle = LISTEN; ctx.beginPath(); ctx.moveTo(m.x + m.r * 0.87, m.y - 25); ctx.lineTo(lx, m.y - 25); ctx.stroke();
+      ctx.globalAlpha = 1;
+      text('receives at an early layer', lx + 8, m.y - 20, `500 15px ${SANS}`, LISTEN, explain);
+      text('sends from a later layer', lx + 8, m.y + 13, `500 15px ${SANS}`, SPEAK, explain);
+    }
+
+    // Header: whose idea is on screen, and which of our three additions.
+    HEADERS.forEach(([a, b, tag, color, label]) => {
+      const on = fade(t, a, a + 0.4, b - 0.3, b);
+      if (on <= 0) return;
+      text(tag, 150, 64, `600 13px ${MONO}`, color, on);
+      text(label, 150, 90, `500 19px ${SANS}`, INK, on);
+    });
+    // Maps needed: one per ordered pair, then two per model.
+    const counting = fade(t, 3.6, 4.0, 7.2, 7.5);
+    if (counting > 0) {
+      const n = Math.round(t < 5.4 ? 56 * ease(seg(t, 3.7, 5.1)) : lerp(56, 16, ease(seg(t, 5.5, 6.9))));
+      text(String(n), 1092, 78, `500 44px ${MONO}`, INK, counting, 'right');
+      text('maps', 1100, 78, `15px ${SANS}`, QUIET, counting);
+    }
+
+    const cap = CAPTIONS.find(([a, b]) => t >= a && t <= b);
+    if (cap) line(cap[2], 150, 676, `500 28px ${SANS}`, fade(t, cap[0], cap[0] + 0.35, cap[1] - 0.3, cap[1]));
+
+    const end = fade(t, 18.5, 19.0, 19.7, 20.0);
+    if (end > 0) {
+      ctx.globalAlpha = end; ctx.fillStyle = PAPER; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(150, 318); ctx.lineTo(1130, 318); ctx.stroke();
+      ctx.globalAlpha = 1;
+      text('Shared key space', 150, 286, `600 84px ${SANS}`, INK, end);
+      text("Plato's Key asked whether one shared space could replace a map for every pair.", 150, 362, `500 24px ${SANS}`, INK, end);
+      text('On eight open models it keeps 99.9% of direct-map accuracy.', 150, 396, `500 24px ${SANS}`, INK, end);
+      line(['Each model ', ['sends', SPEAK], ' from a later layer than it ', ['receives', LISTEN], ' at.'], 150, 430, `500 24px ${SANS}`, end);
+      text("A follow-up to Plato's Key (Hazy Research).", 150, 474, `17px ${SANS}`, QUIET, end);
+    }
+  }
+
+  let t = 0, playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, last = null;
+  if (!playing) t = 7.6; // a thought has landed on every model
+  function show() {
+    draw(t);
+    $('scrub').value = t;
+    $('clock').textContent = `${t.toFixed(1)} / ${T.toFixed(1)} s`;
+    $('toggle').textContent = playing ? 'Pause' : 'Play';
+  }
+  function tick(now) {
+    if (playing && last != null) {
+      const next = t + (now - last) / 1000;
+      if (rec && next >= HOLD) { t = HOLD; playing = false; rec.stop(); rec = null; }  // end on the end card
+      else t = next % T;
+    }
+    last = now;
+    show();
+    requestAnimationFrame(tick);
+  }
+  // Save video: plays the clip once from the start and downloads it (mp4 where the browser can, else webm).
+  const HOLD = 19.6;
+  let rec = null;
+  $('record').addEventListener('click', () => {
+    if (rec) return;
+    const type = ['video/mp4;codecs=avc1.42E01E', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find((m) => MediaRecorder.isTypeSupported(m));
+    const chunks = [];
+    rec = new MediaRecorder(canvas.captureStream(60), { mimeType: type, videoBitsPerSecond: 12e6 });
+    rec.ondataavailable = (e) => chunks.push(e.data);
+    rec.onstop = () => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(chunks, { type }));
+      a.download = 'shared-space-clip.' + (type.startsWith('video/mp4') ? 'mp4' : 'webm');
+      a.click();
+      $('record').textContent = 'Save video';
+    };
+    t = 0; last = null; playing = true;
+    $('record').textContent = 'Recording…';
+    rec.start();
+  });
+  const flip = () => { if (!rec) playing = !playing; };
+  $('toggle').addEventListener('click', flip);
+  $('stage').addEventListener('click', flip);
+  $('restart').addEventListener('click', () => { t = 0; playing = true; });
+  $('scrub').addEventListener('input', (e) => { t = +e.target.value; playing = false; });
+  requestAnimationFrame(tick);
+</script>

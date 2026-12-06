@@ -1,0 +1,17 @@
+# Direct maps for all 56 pairs with the usual swap: the key is written at the last subject
+# token only. E1 only; compare with results/e1/eight_models.json (write: repeat).
+# Facts: `sks build-facts --shots 3 --out data/facts_fs3.jsonl` (3 solved examples per prompt).
+write: last
+models: [llama3.2-3b, qwen3-0.6b, gemma3-1b, qwen2.5-7b, mistral-7b, gemma2-9b, llama3.1-8b, olmo2-7b]
+facts: data/facts_fs3.jsonl
+keys_dir: artifacts/keys_fs3
+out: results/e1/eight_models_last_token.json
+
+layer_grid: 14
+n_val: 500
+n_test: 2000
+min_train: 200
+batch_size: 256
+seed: 0
+
+gate: {reference: 0.73, tolerance: 0.10}
