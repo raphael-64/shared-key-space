@@ -1,3 +1,4 @@
+<meta charset="utf-8">
 <title>Shared Sphere Clip</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
@@ -46,10 +47,10 @@
     <h2>Shots</h2>
     <ol>
       <li><b>0–3.2 s.</b> Plato's Key, labelled as theirs: one rotation lines up two models.</li>
-      <li><b>3.4–7.4 s.</b> Their open question, labelled as theirs: lines join every pair (56 maps), then give way to one spoke per model (16).</li>
-      <li><b>7.6–11.5 s.</b> Result 1 of 3: a state sent from one model reaches the other seven through the shared space, at 99.9% of direct-map accuracy.</li>
+      <li><b>3.4–7.4 s.</b> Their open question, labelled as theirs: lines join every pair (56 maps), then give way to one spoke per model (15 maps: two per model, and the hub receives in its own space).</li>
+      <li><b>7.6–11.5 s.</b> Result 1 of 3: a state sent from one model reaches the other seven through the shared space, at a median 99.9% of direct-map accuracy over the 56 routes (worst route 91.5%).</li>
       <li><b>11.6–14.5 s.</b> Result 2 of 3: each model needs two maps, sending from a later layer than it receives at.</li>
-      <li><b>14.7–18.4 s.</b> Result 3 of 3: a model is added by fitting its own maps only; growing from 3 to 8 models costs 1.8 points.</li>
+      <li><b>14.7–18.4 s.</b> Result 3 of 3: a model is added by fitting its own maps only; growing from 3 to 8 models costs 1.8 points of the share of own-key accuracy kept (97.0% to 95.2%, Llama hub).</li>
       <li><b>18.5–20 s.</b> Name, their question, our answer.</li>
     </ol>
   </div>
@@ -230,9 +231,9 @@
   const CAPTIONS = [
     [0.3, 3.0, ["One rotation maps a fact's hidden state from one model to another."]],
     [3.5, 7.3, ['Could one map per model, into a shared space, replace one per pair?']],
-    [7.7, 11.4, ['Through the shared space: 99.9% of direct-map accuracy, all 56 routes.']],
+    [7.7, 11.4, ['Through the shared space: a median 99.9% of direct-map accuracy over 56 routes.']],
     [11.7, 14.5, ['Each model ', ['sends', SPEAK], ' from a later layer than it ', ['receives', LISTEN], ' at.']],
-    [14.8, 18.3, ['Growing from 3 models to 8 costs 1.8 points of accuracy.']],
+    [14.8, 18.3, ['Growing from 3 models to 8 costs 1.8 points (97.0% to 95.2% of own-key accuracy).']],
   ];
 
   function draw(t) {
@@ -363,10 +364,10 @@
       text(tag, 150, 64, `600 13px ${MONO}`, color, on);
       text(label, 150, 90, `500 19px ${SANS}`, INK, on);
     });
-    // Maps needed: one per ordered pair, then two per model.
+    // Maps needed: one per ordered pair, then two per model (the hub needs only one).
     const counting = fade(t, 3.6, 4.0, 7.2, 7.5);
     if (counting > 0) {
-      const n = Math.round(t < 5.4 ? 56 * ease(seg(t, 3.7, 5.1)) : lerp(56, 16, ease(seg(t, 5.5, 6.9))));
+      const n = Math.round(t < 5.4 ? 56 * ease(seg(t, 3.7, 5.1)) : lerp(56, 15, ease(seg(t, 5.5, 6.9))));
       text(String(n), 1092, 78, `500 44px ${MONO}`, INK, counting, 'right');
       text('maps', 1100, 78, `15px ${SANS}`, QUIET, counting);
     }
@@ -381,7 +382,7 @@
       ctx.globalAlpha = 1;
       text('Shared key space', 150, 286, `600 84px ${SANS}`, INK, end);
       text("Plato's Key asked whether one shared space could replace a map for every pair.", 150, 362, `500 24px ${SANS}`, INK, end);
-      text('On eight open models it keeps 99.9% of direct-map accuracy.', 150, 396, `500 24px ${SANS}`, INK, end);
+      text('On eight open models it keeps a median 99.9% of direct-map accuracy.', 150, 396, `500 24px ${SANS}`, INK, end);
       line(['Each model ', ['sends', SPEAK], ' from a later layer than it ', ['receives', LISTEN], ' at.'], 150, 430, `500 24px ${SANS}`, end);
       text("A follow-up to Plato's Key (Hazy Research).", 150, 474, `17px ${SANS}`, QUIET, end);
     }

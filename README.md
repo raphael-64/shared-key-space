@@ -10,9 +10,12 @@ of the direct map's accuracy over 47 chains, and asked whether all models could 
 in a single space. This repo fixes one hub, fits one map per model, and measures every
 ordered pair through it.
 
-On eight open models from five families, routing through a hub keeps **99.9%** of the
-accuracy of a map fitted directly for each pair (95% interval 99.0–100.3%, all 56 ordered
-pairs). Nothing is trained. Eight models need 16 maps where pairwise maps need 56.
+On eight open models from five families, routing through a hub keeps a median **99.9%** of
+the accuracy of a map fitted directly for each pair (95% interval 99.0–100.3%, over all 56
+ordered pairs; mean 99.3%, worst pair 91.5%). Nothing is trained by gradient descent: maps
+are fitted in closed form and layers are chosen on validation swaps. Eight models need 15
+maps (two per model, except that the hub receives in its own space) where pairwise maps
+need 56.
 
 An animation of the idea is in [media/clip.html](media/clip.html) (open it in a browser).
 
@@ -41,11 +44,11 @@ subjects.
 | Question | Result | File |
 | --- | --- | --- |
 | Do direct maps work here? (replication) | 79.7% of swaps succeed against 83.9% for the receiver's own key; 96.6% of the ceiling kept (94.1–98.2%), 56 pairs | `results/e1/eight_models.json` |
-| Does a hub lose anything against direct maps? | Llama-3.2-3B hub: 99.9% of direct accuracy (99.0–100.3%); worst pair 91.5% | `results/ci/eight_models.json` |
+| Does a hub lose anything against direct maps? | Llama-3.2-3B hub: 99.9% of direct accuracy (99.0–100.3%); mean 99.3%, worst pair 91.5%; the hub scores higher than direct on 22 of 56 pairs (see Limits) | `results/ci/eight_models.json` |
 | Does the choice of hub matter? | Yes. Gemma-3-1B hub: 96.7% (95.6–98.2%) | `results/ci/eight_models.json` |
 | Is one layer per model enough? | No. With one layer for sending and receiving the hub keeps 87.6% of direct; with a separate send and receive layer, 100.4% (three models) | `results/e2/three_models.json` |
 | Does it hold as models are added? | Llama hub: 97.0% of the ceiling at 3 models, 95.2% at 8. Gemma hub: 97.1% to 90.7% | `results/e4/` |
-| How many shared facts does a map need? | Llama hub, share of the ceiling kept: 71.3% with 500, 82.8% with 1,000, 90.9% with 2,500, 95.2% with all (3,800–8,300) | `results/e4/eight_models.json` |
+| How many shared facts does a map need? | Llama hub, share of the ceiling kept: 71.3% with 500, 82.8% with 1,000, 90.9% with 2,500, 95.2% with all (4,000–7,800) | `results/e4/eight_models.json` |
 
 Every model sends from a later layer than it receives at. With the Llama hub, send layers
 are 17–26 and receive layers are 10–14.
@@ -78,6 +81,11 @@ is replaced (95.3% when both subjects have the same number of tokens).
 - Base models from 0.6B to 9B parameters. Nothing larger and no chat models were tried.
 - Few-shot prompts. Without the solved examples, models often answer with filler words.
 - A hub is one model at one layer. Which model matters, and we only compared two at scale.
+- The two layer searches differ. Direct maps choose a send and a receive layer per pair from
+  a grid of 14 layers per model; hub maps choose each model's layers from every layer. A
+  full grid might raise the direct numbers, which would lower the hub's share of them. The
+  hub scores higher than direct on 22 of 56 pairs, so the direct numbers are not an upper
+  bound.
 - Each model recalls 27–59% of the fact set; maps and swaps use only facts both models in a
   pair recall.
 - This moves one subject's state. It is not a general channel for messages between models.
