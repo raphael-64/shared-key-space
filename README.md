@@ -5,6 +5,11 @@ closed form, can move a fact's hidden state from one language model to another a
 families. This repo tests the system that suggests: every model maps into one shared space,
 so a message from A to B never needs a map fitted for that pair.
 
+Plato's Key already showed that chaining two pairwise maps (A to B to C) keeps a median 99%
+of the direct map's accuracy over 47 chains, and asked whether all models could be aligned
+in a single space. This repo fixes one hub, fits one map per model, and measures every
+ordered pair through it.
+
 On eight open models from five families, routing through a hub keeps **99.9%** of the
 accuracy of a map fitted directly for each pair (95% interval 99.0–100.3%, all 56 ordered
 pairs). Nothing is trained. Eight models need 16 maps where pairwise maps need 56.
